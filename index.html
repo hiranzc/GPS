@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="GPS 3D">
 <meta name="theme-color" content="#11161d">
 <style>
-:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+:root{--t:env(safe-area-inset-top,0px);--b:max(0px,calc(env(safe-area-inset-bottom,0px) - var(--gap,0px)));--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#11161d;color:#fff;font:16px/1.4 -apple-system,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100vh;height:100lvh;overflow:hidden;background:#11161d;color:#fff;font:16px/1.4 -apple-system,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas#v{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid #ffd23f}
@@ -119,7 +119,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
   <form id="ionF"><input id="ionT" type="password" autocomplete="off" autocapitalize="off" placeholder="Token do Cesium ion" aria-label="Token do Cesium ion"><button class="go">Salvar</button></form><p id="ionE" role="alert"></p>
   <p>O token fica salvo só neste aparelho e é enviado apenas ao Cesium.</p></div></div>
 <div id="ionGo" class="sheet" hidden><div>
-  <button class="lk" id="goX">Voltar</button><h2>Onde começar?</h2>
+  <button class="lk" id="goX">Voltar</button><h2>Alcance do mapa</h2><div class="row" id="dists"></div><p>Quanto menor o alcance, mais nítida fica a rua. O resto some na névoa.</p><h2>Onde começar?</h2>
   <button class="go" id="realHere">Na minha localização</button><button class="go b" id="realRio">Copacabana, Rio de Janeiro</button>
   <p>Cada abertura gasta 1 das 1.000 visitas grátis por mês do Cesium e usa bastante internet. Prefira o Wi-Fi.</p>
   <p><a href="https://developers.google.com/maps/documentation/javascript/3d/coverage?hl=pt-br" target="_blank" rel="noopener">Ver se a sua cidade tem 3D do Google</a></p>
@@ -167,8 +167,9 @@ const comp=new EffectComposer(R,rt);
 const bloom=new UnrealBloomPass(new T.Vector2(256,256),.4,.6,.9);
 comp.addPass(new RenderPass(scene,cam));comp.addPass(bloom);comp.addPass(new OutputPass());
 let ratio=Math.min(devicePixelRatio||1,2);
-function resize(){const w=innerWidth,h=innerHeight;R.setPixelRatio(ratio);R.setSize(w,h,false);comp.setPixelRatio(ratio);comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
-addEventListener('resize',resize);
+const fullH=()=>{const h=innerHeight,p=innerWidth<h,sh=p?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);return navigator.standalone&&sh>h&&sh-h<90?sh:h};
+function resize(){const w=innerWidth,h=fullH();canvas.style.height=h+'px';document.documentElement.style.setProperty('--gap',h-innerHeight+'px');R.setPixelRatio(ratio);R.setSize(w,h,false);comp.setPixelRatio(ratio);comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,400));addEventListener('pageshow',()=>setTimeout(resize,300));
 
 /* ---------- Céu e luz ---------- */
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,fog:false,
@@ -822,6 +823,9 @@ $('bMute').onclick=()=>{mute=!mute;store.set('mute',mute?'1':'');paintMute();if(
 /* ---------- Cidade real: 3D do Google pelo Cesium ion ---------- */
 // Passeio separado, sem o mapa do OpenStreetMap na mesma tela, como pedem os termos do Google.
 let real=null;const REALCAMS=[{d:17,y:8.5,l:14,f:58},{d:8.5,y:3.4,l:9,f:62},{d:75,y:70,l:30,f:50}];
+// alcance do mapa: quanto menor, mais nítido, porque a memória vai toda para perto do carro
+const RANGE={perto:{n:'400 m',far:400,err:5,vm:20},medio:{n:'1 km',far:1000,err:8,vm:30},longe:{n:'3 km',far:3000,err:14,vm:45}};let dist=store.get('dist','perto');if(!RANGE[dist])dist='perto';
+function reach(far){cam.near=far>5000?5:.6;cam.far=far;cam.updateProjectionMatrix();scene.fog.near=far*.5;scene.fog.far=far*.96;sky.scale.setScalar(far*.0008)}
 const GOOGLE_3D=2275207,ray=new T.Raycaster,DOWN=new T.Vector3(0,-1,0),rp=new T.Vector3;ray.firstHitOnly=true;
 function castDown(x,y,z,far=400){if(!real?.tiles)return null;ray.set(rp.set(x,y,z),DOWN);ray.near=0;ray.far=far;const h=ray.intersectObject(real.tiles.group,true);return h.length?h[0].point.y:null}
 const flatWorld=v=>{world.visible=ground.visible=v;if(!v){ribbon.visible=pin.visible=sign.visible=false;clearLabels()}};
@@ -834,39 +838,47 @@ async function openReal(lat,lon){
     tiles.registerPlugin(new CesiumIonAuthPlugin({apiToken:token,assetId:GOOGLE_3D,autoRefreshToken:true}));
     tiles.registerPlugin(new GLTFExtensionsPlugin({dracoLoader:new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/gltf/')}));
     // limites de memória pensados para celular
-    tiles.lruCache.maxBytesSize=260e6;tiles.lruCache.minBytesSize=160e6;
+    tiles.lruCache.maxBytesSize=360e6;tiles.lruCache.minBytesSize=220e6;tiles.loadAncestors=false;tiles.maxTilesProcessed=120;
     tiles.addEventListener('load-error',e=>{console.warn('3D',e.error);if(real!==me||me.loaded)return;const c=/code (\d+)/.exec(e.error?.message||'')?.[1];
       stop();say(c==='401'||c==='403'?'O Cesium recusou o token. Confira se copiou tudo.':c==='404'?'Falta adicionar o Google Photorealistic 3D Tiles em My Assets, no Cesium.':'Não consegui abrir o 3D do Google. Confira a internet e o limite da conta no Cesium.',9000);if(c==='401'||c==='403')$('ion').hidden=false});
-    tiles.addEventListener('load-model',()=>{me.loaded=true;tiles.errorTarget=ratio>1.5?22:26});
+    tiles.addEventListener('load-model',()=>{if(!me.loaded){me.loaded=true;me.q=1}});
     // leste = x, cima = y, sul = z, com a origem no ponto escolhido
     const m=new T.Matrix4;tiles.ellipsoid.getEastNorthUpFrame(lat*PI/180,lon*PI/180,0,m);new T.Matrix4().makeRotationX(-PI/2).multiply(m.invert()).decompose(tiles.group.position,tiles.group.quaternion,tiles.group.scale);
     scene.add(tiles.group);tiles.group.updateMatrixWorld(true);tiles.setCamera(cam);
-    Object.assign(st,{mode:'real',x:0,z:0,h:0,v:0,steer:0,y:900,placed:false});rain=false;setTime('dia');R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;bloom.enabled=false;sun.castShadow=false;
-    scene.fog.near=2500;scene.fog.far=9000;cam.near=1;cam.far=14000;cam.updateProjectionMatrix();sky.scale.setScalar(1);
+    Object.assign(st,{mode:'real',x:0,z:0,h:0,v:0,steer:0,y:900,placed:false});rain=false;setTime('dia');skyMat.uniforms.cloud.value=.35;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;bloom.enabled=false;sun.castShadow=false;
+    reach(14000);gy=null;
     flatWorld(false);camI=0;snapCam=true;document.body.classList.add('real');$('home').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('gAttr').hidden=false}
   catch(e){console.warn(e);stop();say('Não consegui carregar o modo 3D. Confira a internet.',6000)}}
 function closeReal(){if(!real)return;const t=real.tiles;real=null;scene.remove(t.group);t.dispose();t.lruCache.scheduleUnload?.();document.body.classList.remove('real');$('gAttr').hidden=true;
-  R.toneMapping=T.ACESFilmicToneMapping;bloom.enabled=true;sun.castShadow=true;cam.near=.3;cam.far=2500;cam.updateProjectionMatrix();flatWorld(true);car.position.y=0;st.y=0;camI=+store.get('cam',0)%5||0;snapCam=true}
+  R.toneMapping=T.ACESFilmicToneMapping;bloom.enabled=true;sun.castShadow=true;cam.near=.3;cam.far=2500;sky.scale.setScalar(1);cam.updateProjectionMatrix();flatWorld(true);car.position.y=0;st.y=0;camI=+store.get('cam',0)%5||0;snapCam=true}
 let gy=null,camCut=1;
 function driveReal(dt){const o=real;
-  if(!st.placed){ // espera o chão carregar e estaciona no ponto mais baixo em volta, que costuma ser a rua
-    if(tick%12)return;let b=null;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const y=castDown(i*5,9000,j*5,12000);if(y!=null&&(!b||y<b.y))b={x:i*5,z:j*5,y}}
-    if(b){st.y=b.y;const q=o.tiles.stats||{},idle=!(q.downloading||q.parsing||q.queued);o.low=o.low&&Math.abs(o.low.y-b.y)<1.5?o.low:(o.since=performance.now(),b);if(idle&&performance.now()-o.since>1500||performance.now()-o.t0>25000){Object.assign(st,{x:b.x,z:b.z,y:b.y,placed:true});snapCam=true;say('Use os botões para passear. Este modo não serve para navegar.',5000)}}
-    else if(performance.now()-o.t0>40000){o.t0=performance.now();say('Ainda carregando. Aqui pode não haver 3D do Google.',6000)}
+  if(!st.placed){ // acha o chão visto do alto, desce para a rua e só libera quando o entorno estiver nítido
+    if(tick%10)return;let b=null;const R0=o.b?3:5;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const y=castDown(i*R0,o.b?o.b.y+60:9000,j*R0,o.b?160:12000);if(y!=null&&(!b||y<b.y))b={x:i*R0,z:j*R0,y}}
+    const now=performance.now();if(b){if(!o.b){o.t1=now;reach(RANGE[dist].far);snapCam=true}if(!o.b||Math.abs(o.b.y-b.y)>.4)snapCam=true;o.b=b;Object.assign(st,{x:b.x,z:b.z,y:b.y})}
+    const p=o.tiles.loadProgress;say(o.b?`Deixando a rua nítida… ${Math.round(p*100)}%`:'Procurando a sua rua…');
+    if(o.b&&(now-o.t1>2500&&p>.97||now-o.t1>20000)){st.placed=true;snapCam=true;say('Este modo é para passear, não para navegar.',4000)}
+    else if(!o.b&&now-o.t0>40000){o.t0=now;say('Aqui pode não haver 3D do Google. Tente o Rio para comparar.',6000)}
     return}
-  const g=key.gas?9*(1-st.v/70):0,b=key.brake?st.v>0?14:5:0;st.v+=(g-b-Math.sign(st.v)*(.5+Math.abs(st.v)*.03))*dt;if(!key.gas&&!key.brake&&Math.abs(st.v)<.15)st.v=0;st.v=Math.max(st.v,-8);
+  const vm=RANGE[dist].vm,g=key.gas?7*(1-st.v/vm):0,b=key.brake?st.v>0?14:5:0;st.v+=(g-b-Math.sign(st.v)*(.5+Math.abs(st.v)*.03))*dt;if(!key.gas&&!key.brake&&Math.abs(st.v)<.15)st.v=0;st.v=Math.max(st.v,-8);
   const t=(key.right?1:0)-(key.left?1:0),oh=st.h;st.steer+=(t*.55/(1+Math.abs(st.v)*.09)-st.steer)*Math.min(1,dt*6);st.h+=st.v*Math.tan(st.steer)/2.7*dt;st.x+=Math.sin(st.h)*st.v*dt;st.z-=Math.cos(st.h)*st.v*dt;st.wa+=st.v*dt/(car.userData.r||.34);
   // segue o relevo; copas e telhados acima do carro são ignorados
   if(tick%2===0){const s=Math.sin(st.h),c=-Math.cos(st.h),a=castDown(st.x+s*1.4,st.y+2.4,st.z+c*1.4,60),d=castDown(st.x-s*1.4,st.y+2.4,st.z-c*1.4,60);if(a!=null&&d!=null){gy=(a+d)/2;o.pitch=clamp(Math.atan2(a-d,2.8),-.35,.35)}else if((a??d)!=null)gy=a??d}
   if(gy!=null)st.y+=clamp(gy-st.y,-30*dt,30*dt)*Math.min(1,dt*9);
   st.acc=0;st.yaw=angDiff(st.h,oh)/Math.max(dt,.001)}
-function updateReal(){const t=real.tiles;t.setResolutionFromRenderer(cam,R);cam.updateMatrixWorld();t.update();
+function updateReal(){const t=real.tiles,k=RANGE[dist],o=real;
+  // perto do carro pede o máximo de detalhe; longe aceita menos. Se a memória encher, alivia aos poucos
+  if(tick%20===0){if(t.lruCache.isFull())o.q=Math.min(5,o.q*1.15);else if(o.q>1&&t.lruCache.cachedBytes<t.lruCache.maxBytesSize*.75)o.q=Math.max(1,o.q*.96)}
+  const seek=!o.b;t.errorTarget=seek?45:k.err*(o.q||1);t.errorFalloff=seek?0:k.err*3;t.errorFalloffDensity=2/k.far;
+  t.setResolutionFromRenderer(cam,R);cam.updateMatrixWorld();t.update();
   if(tick%30===0){const a=t.getAttributions().filter(q=>q.type==='string').map(q=>q.value).join('; ');$('gTxt').textContent=a}}
 $('goReal').onclick=()=>{store.get('ion','')?$('ionGo').hidden=false:$('ion').hidden=false};
 $('ionX').onclick=()=>$('ion').hidden=true;$('goX').onclick=()=>$('ionGo').hidden=true;
 $('ionF').onsubmit=e=>{e.preventDefault();const v=$('ionT').value.trim();if(v.split('.').length!==3||v.length<80)return $('ionE').textContent='Isso não parece um token do Cesium. Ele é longo e começa com eyJ.';$('ionE').textContent='';store.set('ion',v);$('ionT').value='';$('ion').hidden=true;$('ionGo').hidden=false;say('')};
 $('realHere').onclick=()=>{$('ionGo').hidden=true;say('Procurando sua posição…');if(!isSecureContext||!navigator.geolocation)return say('O GPS só funciona com a página aberta por um link https.',5000);navigator.geolocation.getCurrentPosition(p=>openReal(p.coords.latitude,p.coords.longitude),()=>say('Não consegui sua localização. Libere nos Ajustes ou comece pelo Rio.',6000),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
 $('realRio').onclick=()=>{$('ionGo').hidden=true;openReal(-22.97050,-43.18230)};
+const drawDist=()=>$('dists').innerHTML=Object.entries(RANGE).map(([k,v])=>`<button data-d="${k}" class="${k===dist?'on':''}">${v.n}</button>`).join('');drawDist();
+$('dists').onclick=e=>{const d=e.target.dataset.d;if(d){dist=d;store.set('dist',d);drawDist()}};
 $('ionDel').onclick=()=>{store.set('ion','');$('ionGo').hidden=true;$('ion').hidden=false};
 
 /* ---------- Laço principal ---------- */
@@ -884,9 +896,9 @@ function frame(now){
   if(!on)ch=st.h+.62+Math.sin(now*.0002)*.35;else ch=snapCam?st.h:ch+angDiff(st.h,ch)*(1-Math.exp(-dt*(camI===3&&!R3?14:4)));
   const A=ch+orb,sx=Math.sin(A),cz=-Math.cos(A),D=c.d+(camI<2&&on?st.v*.035:0),hood=camI===3&&on&&!R3;
   a1.set(st.x-sx*D,Y0+c.y,st.z-cz*D);a2.set(st.x+sx*c.l,Y0+(camI===2&&on?0:hood?1.25:1.1),st.z+cz*c.l);
-  if(R3&&!st.placed){a1.y=Y0+260;a1.z=st.z+260;a1.x=st.x}
+  if(R3&&!R3.b){a1.y=Y0+260;a1.z=st.z+260;a1.x=st.x}
   if(!on)a2.y=.7;
-  {const o=cam.aspect<1?(on?(hood?0:.13):.27):(on&&nav&&!hood?.2:0),W_=innerWidth,H=innerHeight;if(cam.view?.offsetY!==o*H||cam.view?.fullWidth!==W_||cam.view?.fullHeight!==H)cam.setViewOffset(W_,H,cam.aspect<1?0:on?0:-W_*.0,o*H,W_,H)}
+  {const o=cam.aspect<1?(on?(hood?0:.13):.27):(on&&nav&&!hood?.2:0),W_=innerWidth,H=fullH();if(cam.view?.offsetY!==o*H||cam.view?.fullWidth!==W_||cam.view?.fullHeight!==H)cam.setViewOffset(W_,H,cam.aspect<1?0:on?0:-W_*.0,o*H,W_,H)}
   cam.position.copy(a1);cam.lookAt(a2);const fv=c.f+(on?Math.min(10,st.v*.22):0)+(cam.aspect<.8?6:0);if(Math.abs(cam.fov-fv)>.05){cam.fov=mix(cam.fov,fv,snapCam?1:.08);cam.updateProjectionMatrix()}
   snapCam=false;car.visible=!hood&&!(R3&&!st.placed);
   // luz e chão acompanham
@@ -901,7 +913,7 @@ function frame(now){
     if(netBad)say('Sem internet para carregar o mapa. Tentando de novo…',2500)}
   comp.render(dt);
   // se o aparelho não acompanhar, reduz a resolução
-  if(on&&!R3&&st.placed&&!pending){tAcc+=raw;if(++frames===90){const fps=90/tAcc;if(fps<38&&ratio>1){ratio=Math.max(1,ratio-.25);resize()}else if(fps<26&&bloom.enabled&&++slow>1){bloom.enabled=false;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}frames=tAcc=0}}
+  if(on&&st.placed&&(R3?R3.tiles.loadProgress>.95:!pending)){tAcc+=raw;if(++frames===90){const fps=90/tAcc;if(fps<38&&ratio>1){ratio=Math.max(1,ratio-.25);resize()}else if(!R3&&fps<26&&bloom.enabled&&++slow>1){bloom.enabled=false;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}frames=tAcc=0}}
 }
 function autoTime(){const hr=new Date().getHours();return hr>=17&&hr<19||hr===5?'tarde':hr>=19||hr<5?'noite':'dia'}
 pick();resize();setTime('dia');openGarage();
