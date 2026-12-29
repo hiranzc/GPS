@@ -96,7 +96,7 @@ button:focus-visible{outline:3px solid #ffd23f}
 #wz{position:fixed;inset:0;z-index:7;background:#11161d;display:flex;flex-direction:column;padding-top:var(--t)}#wz[hidden]{display:none}#wz iframe{flex:1;border:0;width:100%}#wz>div{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}#wz>div>*{flex:1;min-height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700;text-decoration:none;font-size:17px}#wzX{background:#ffffff26}#wzL{background:#ffd23f;color:#11161d}
 @media(orientation:landscape){#bar{right:auto;left:50%;transform:translateX(-50%);width:min(46%,380px)}#mini{width:104px;height:104px;bottom:calc(14px + var(--b))}#spd{bottom:calc(14px + var(--b))}#pad{bottom:calc(88px + var(--b))!important;left:calc(130px + var(--l))!important;right:calc(130px + var(--r))!important}#pad button{width:60px!important;height:60px!important}#alert{right:auto;width:min(46%,400px)}.nav #alert{top:calc(92px + var(--t))}.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.pop{max-width:720px}}.lk{background:none;min-height:44px;padding:0;color:#ffd23f}
 #attr{position:fixed;left:0;right:0;bottom:calc(2px + var(--b)*.4);text-align:center;font-size:10px;color:#fffc;text-shadow:0 1px 2px #000}
-#attr a{color:inherit}
+#attr a{color:inherit}#attr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;font-size:9px;letter-spacing:-.1px}#fxAll{font-size:12px;color:#fffc;margin:10px 0 0}#fxAll:empty{display:none}#menu .row button{padding:0 4px;font-size:15px!important}
 #pad{position:fixed;left:calc(14px + var(--l));right:calc(14px + var(--r));bottom:calc(244px + var(--b));display:flex;justify-content:space-between;pointer-events:none}
 #pad div{display:flex;gap:12px}
 #pad button{pointer-events:auto;width:68px;height:68px;border-radius:50%;background:rgba(12,16,22,.6);font-size:14px;font-weight:700;touch-action:none}
@@ -137,9 +137,9 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
   <div id="alert" hidden><div id="aIcon"></div><div><b id="aName"></b><span id="aDist"></span></div><button id="aGone">Não está mais</button></div>
   <button id="bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Para onde vamos?</span></button>
   <div id="menu" class="pop" hidden><div class="ph"><b>Menu</b><button id="menuX">Fechar</button></div>
-    <div class="row"><button id="m3">Mapa 3D</button><button id="mF">Fotos da rua</button><button id="mX">Explorar</button></div>
+    <div class="row"><button id="m3">Mapa 3D</button><button id="mR">Mapa real</button><button id="mF">Só fotos</button><button id="mX">Explorar</button></div>
     <div class="tiles"><button id="bFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><span>Buscar destino</span></button><button id="bWaze"><svg viewBox="0 0 24 24"><path d="M5 9l1-3h12l1 3v6H5zM5 15v3M19 15v3M8 12h1M15 12h1"/></svg><span>Trânsito ao vivo</span></button><button id="bMute"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 010 6M18 6.500a8 8 0 010 11"/></svg><span>Voz</span></button><button id="bTime"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><span>Horário</span></button><button id="bRain"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 010-8 5 5 0 019.6-1A4.500 4.500 0 0117 15M8 18l-1 3M12.500 18l-1 3M17 18l-1 3"/></svg><span>Chuva</span></button><button id="bHome"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Sair</span></button></div>
-    <h3>Avisos</h3><div class="tiles"><button data-al="radar"><svg viewBox="0 0 24 24"><path d="M4 8h10l5-3v12l-5-3H4zM8 14v5M5 19h6"/></svg><span>Radares</span></button><button data-al="lombada"><svg viewBox="0 0 24 24"><path d="M3 17c3 0 4-7 9-7s6 7 9 7M2 20h20"/></svg><span>Lombadas</span></button><button data-al="limite"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M9 9v6M13 9h2.500v6H13z"/></svg><span>Limite</span></button></div></div>
+    <h3>Avisos</h3><div class="tiles"><button data-al="radar"><svg viewBox="0 0 24 24"><path d="M4 8h10l5-3v12l-5-3H4zM8 14v5M5 19h6"/></svg><span>Radares</span></button><button data-al="lombada"><svg viewBox="0 0 24 24"><path d="M3 17c3 0 4-7 9-7s6 7 9 7M2 20h20"/></svg><span>Lombadas</span></button><button data-al="limite"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18M9 9v6M13 9h2.500v6H13z"/></svg><span>Limite</span></button></div><p id="fxAll"></p></div>
   <div id="rep" class="pop" hidden><div class="ph"><b>O que tem aqui?</b><button id="repX">Fechar</button></div><div id="repG" class="tiles"></div></div>
   <canvas id="mini" width="256" height="256"></canvas>
   <div id="spd"><div id="lim" hidden></div><b id="kmh">0</b>km/h</div>
@@ -149,13 +149,13 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
   </div>
 </div>
 <div id="find" hidden>
-  <div id="list"><form id="fq"><input id="q" type="search" enterkeyhint="search" placeholder="Rua, bairro ou lugar" autocomplete="off" autocorrect="off" aria-label="Destino"><button type="button" id="fX">Fechar</button></form><div id="res"></div><p style="font-size:13px;color:#fffc">Busca: Photon. Rota: Valhalla, servidor da FOSSGIS. Radares, lombadas e limites: OpenStreetMap, pela Overpass API. Fotos da rua: Mapillary (CC BY-SA). Texturas e árvores: Streets GL (MIT). Dados © OpenStreetMap. O destino e a sua posição vão para esses serviços.</p></div>
+  <div id="list"><form id="fq"><input id="q" type="search" enterkeyhint="search" placeholder="Rua, bairro ou lugar" autocomplete="off" autocorrect="off" aria-label="Destino"><button type="button" id="fX">Fechar</button></form><div id="res"></div><p style="font-size:13px;color:#fffc">Busca: Photon. Rota: Valhalla, servidor da FOSSGIS. Radares, lombadas e limites: OpenStreetMap, pela Overpass API. Fachadas e fotos da rua: Mapillary (CC BY-SA). Texturas e árvores: Streets GL (MIT). Dados © OpenStreetMap. O destino e a sua posição vão para esses serviços.</p></div>
   <div id="plan" hidden>
     <button id="pBack">Voltar</button>
     <h2 id="pName"></h2><p id="pSub"></p><p id="pInfo" role="status"></p>
     <button class="go" id="pGo">Ir agora</button>
     <button class="go b" id="pSim">Simular o caminho</button>
-    <div id="pF" hidden><p id="pFT" role="status"></p><button id="pFS" hidden></button><button id="pFA" hidden>Ativar fotos da rua</button></div>
+    <div id="pF" hidden><p id="pFT" role="status"></p><button id="pFS" hidden></button><button id="pFA" hidden>Ativar mapa real</button></div>
     <div class="lnk"><a id="pSV" target="_blank" rel="noopener">Street View</a><a id="pWZ" target="_blank" rel="noopener">Ir com o Waze</a><a id="pGM" target="_blank" rel="noopener">Google Maps</a></div>
     <label><input type="checkbox" id="pToll"> Evitar pedágios</label>
     <div class="lnk"><button id="pCasa">Salvar como Casa</button><button id="pTrab">Salvar como Trabalho</button></div>
@@ -165,8 +165,8 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
 <div id="xp" hidden><canvas id="xC"></canvas><div id="xH"><button id="xX">Voltar</button><div id="xR"></div></div><div id="xZ"><button id="xIn" aria-label="Aproximar">+</button><button id="xOut" aria-label="Afastar">−</button></div><div id="xF"><b id="xT" role="status"></b><span>Verde: ruas com fotos. Mapillary, OpenFreeMap © OpenMapTiles, dados de OpenStreetMap</span></div></div>
 <div id="mly" class="sheet" hidden><div>
   <button class="lk" id="mlX">Voltar</button>
-  <h2>Fotos da rua</h2>
-  <p style="font-size:16px">As fotos vêm do Mapillary, um acervo aberto. Você só precisa de um token grátis, uma vez.</p>
+  <h2>Mapa real</h2>
+  <p style="font-size:16px">As fotos do Mapillary, um acervo aberto, viram as fachadas dos prédios em 3D. Você só precisa de um token grátis, uma vez.</p>
   <ol><li>Crie a conta em <a href="https://www.mapillary.com/signup" target="_blank" rel="noopener">mapillary.com</a>.</li><li>Abra a <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">página de desenvolvedor</a> e toque em <b>Register application</b>. Dê um nome qualquer e, se pedir site, use o endereço deste app.</li><li>Copie o <b>Client Token</b> e cole aqui.</li></ol>
   <form id="mlF"><input id="mlT" type="password" autocomplete="off" autocapitalize="off" placeholder="MLY|…" aria-label="Token do Mapillary"><button class="go">Salvar</button></form><p id="mlE" role="alert"></p>
   <p>O token fica só neste aparelho e vai apenas para o Mapillary, junto com o trecho do mapa que você abrir. As fotos podem ser antigas: siga sempre a sinalização da rua.</p>
@@ -191,12 +191,12 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
   <div class="row" id="cols"></div>
   <div id="own"><button id="bOwn">Importar carros</button><button id="bTurn" hidden>Girar</button><button id="bDel" hidden>Remover</button><input type="file" id="glb" multiple hidden></div>
   <button class="go" id="goFind">Para onde vamos?</button>
-  <div class="two"><button class="go b" id="goGps">Dirigir sem destino</button><button class="go b" id="goX2">Explorar com fotos</button></div>
+  <div class="two"><button class="go b" id="goGps">Dirigir sem destino</button><button class="go b" id="goX2">Explorar cidade real</button></div>
   <div class="two"><button class="go b" id="goSim">Testar com controles</button><button class="go b" id="goReal">Cidade real (Google 3D)</button></div>
   <p>Ajuste tudo antes de sair e deixe o celular no suporte. As casas genéricas preenchem quadras sem prédios no mapa.</p>
   <details id="cb" hidden><summary>Créditos do modelo</summary><p id="cred"></p></details>
 </div></div>
-<div id="attr"><a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Dados de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+<div id="attr"><a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a><a id="fxBy" href="https://www.mapillary.com" target="_blank" rel="noopener"></a></div>
 
 <script type="module">
 import * as T from 'three';
@@ -424,9 +424,10 @@ function wall(b,a,e,y0,y1,fh,ww,c,off,plain){const dx=e[0]-a[0],dz=e[1]-a[1],l=M
   const P=[[a,y0,0,0,lo],[e,y0,n,0,lo],[e,y1,n,f,c],[a,y1,0,f,c]];for(const j of[0,1,2,0,2,3]){const [q,y,u,v,k]=P[j];b.v(q[0],y,q[1],nx,0,nz,u+off,v,k)}}
 function building(B,q,seed){
   let {h}=q;const m=q.m||0,A=Math.abs(area(q.r[0])),r=rnd(seed),r2=rnd(seed+7),r3=rnd(seed+13);
-  if(h===5&&!m)h=A>900?6+r*3:r<.55?3.4:6.4;            // 5 m é o valor padrão quando a altura é desconhecida
+  const K=q.bid&&modo==='real'?fxReal.get(q.bid):null,unk=h===5&&!m;if(unk)h=K?.h||(A>900?6+r*3:r<.55?3.4:6.4);            // 5 m é o valor padrão quando a altura é desconhecida
   const low=h<=10,big=A>650&&h<=14,k=h>45&&r<.55||A>2500&&h>15?'glass':low&&r3<.13?'brick':low&&r3<.2||big&&r3<.5?'block':!low&&r3<.16?'brick':'house',pal=PAL[k==='house'&&!low?'apt':k];let c=pal[r2*pal.length|0];
   if(q.col)try{const t=String(q.col);if(/^#[0-9a-f]{3,6}$/i.test(t))c=new T.Color(t)}catch{}
+  if(K?.c)c=new T.Color(K.c);if(q.W)q.r[0].forEach((a,i,o)=>{const e=o[(i+1)%o.length],dx=e[0]-a[0],dz=e[1]-a[1],l=Math.hypot(dx,dz);if(l>2.4&&h-m>2)q.W.push({a,e,l,nx:dz/l,nz:-dx/l,y0:m,y1:h,unk,bid:q.bid,i})});
   const o=q.r[0],simple=q.r.length===1,quad=simple&&o.length===4,pitched=low&&simple&&A<480&&(quad||o.length<=6)&&r3>.06,top=pitched||big?h:h+.7,off=(r*60|0)*1,shop=h>14&&k!=='glass'&&!m&&r2<.6?4.2:0,ww=k==='glass'?4:low?3.9:3.3,fh=k==='glass'?4:low?3.2:3.1,b=B[k];
   q.r.forEach(ring=>{for(let i=0;i<ring.length;i++){const a=ring[i],e=ring[(i+1)%ring.length];if(shop)wall(B.glass,a,e,0,shop,4.2,3.2,PAL.glass[r*4|0],off+i*7,true);wall(b,a,e,m+shop,top,fh,ww,c,off+i*7,k==='glass')}});
   if(pitched){const tc=PAL.tile[r2*PAL.tile.length|0],w=.45,G=o.map(p=>{const dx=p[0]-q.cx,dz=p[1]-q.cz,l=Math.hypot(dx,dz)||1;return[p[0]+dx/l*w,p[1]+dz/l*w]}),eave=h-.12;
@@ -448,7 +449,7 @@ function building(B,q,seed){
 function buildChunk(t,ci){
   const C=t.ch[ci],S=org.S,n=t.n,g=C.g=new T.Group(),seed=t.tx*13.7+t.ty*7.3+ci*91.1;
   const B={house:new Buf,brick:new Buf,block:new Buf,glass:new Buf,tile:new Buf,slab:new Buf,zinc:new Buf,gen1:new Buf,gen3:new Buf},F={walk:new Buf,road:new Buf,white:new Buf,yellow:new Buf};
-  C.b.forEach((q,i)=>building(B,q,q.cx*3.1+q.cz*1.7+i));
+  C.W=[];const old=C.gen,gen=C.gen=old||[];C.b.forEach((q,i)=>{q.W=C.W;q.bid=bidOf(t,q);building(B,q,q.cx*3.1+q.cz*1.7+i)});if(old)for(const [q,sd] of old){q.W=C.W;building(B,q,sd)}
   const at=(x,z)=>{const a=x/CELL|0,b=z/CELL|0;return a<0||b<0||a>=n||b>=n?255:t.occ[b*n+a]};
   const trees=[],lamps=[],around=[],util=[];
   for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const a=ci%CH+i,b=(ci/CH|0)+j;if(a>=0&&b>=0&&a<CH&&b<CH)for(const q of t.ch[b*CH+a].s)if(!q.tun&&q.c!=='path'&&q.c!=='service'&&q.c!=='track')around.push(q)}
@@ -473,10 +474,10 @@ function buildChunk(t,ci){
         else if(e<0&&k%2===0&&W[c]>=7&&W[c]<=10.5&&!s.one){if(!(v&17))util.push([px,pz,Math.atan2(-dz,dx),s.f,k])}
         else if(r<.34&&!(v&17)&&W[c]<13)trees.push([px,pz,.55+r*1.3]);
         // casas genéricas onde o mapa não tem construção
-        if(c==='minor'||c==='tertiary'){const f=6.5+r*2,O=(w/2+5+f)*e,hx=x-dz*O,hz=z+dx*O,hw=4.6+r*2;let ok=true;
+        if(!old&&(c==='minor'||c==='tertiary')){const f=6.5+r*2,O=(w/2+5+f)*e,hx=x-dz*O,hz=z+dx*O,hw=4.6+r*2;let ok=true;
           for(const u of[-1,0,1])for(const y of[-1,0,1])if(at(hx+dx*hw*u-dz*f*y,hz+dz*hw*u+dx*f*y)&~8)ok=false;
           if(ok&&r>.08){const ring=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,y])=>[hx+dx*hw*u-dz*f*.85*y,hz+dz*hw*u+dx*f*.85*y]);if(area(ring)<0)ring.reverse();
-            building(B,{r:[ring],cx:hx,cz:hz,h:r>.9?9.5:5},hx*1.3+hz);
+            const q={r:[ring],cx:hx,cz:hz,h:r>.9?9.5:5,W:C.W};q.bid='g'+bidOf(t,q);gen.push([q,hx*1.3+hz]);building(B,q,hx*1.3+hz);
             for(let u=-1;u<=1;u+=.5)for(let y=-1;y<=1;y+=.5){const a=(hx+dx*hw*u-dz*f*y)/CELL|0,b=(hz+dz*hw*u+dx*f*y)/CELL|0;if(a>=0&&b>=0&&a<n&&b<n)t.occ[b*n+a]|=1}}}
       }}}
   // árvores em áreas verdes
@@ -684,7 +685,7 @@ const rainObj=(()=>{const n=1400,p=new Float32Array(n*6),r=rng(5);for(let i=0;i<
 const st={mode:'home',x:0,z:0,h:0,v:0,steer:0,vs:0,wa:0};const key={};let fix=null,watch=null,lock=null;
 const HOME=[-23.56133,-46.65648]; // Av. Paulista
 function startAt(lat,lon,mode){
-  tour=false;  setOrigin(lat,lon);if(nav){localize();pin.position.set(nav.P.at(-1).x,0,nav.P.at(-1).z)}Object.assign(st,{mode,x:0,z:0,v:0,vs:0,placed:false});fix=null;snapCam=true;setTime(autoTime());$('street').textContent='Carregando mapa…'}
+  tour=false;fxClear();  setOrigin(lat,lon);if(nav){localize();pin.position.set(nav.P.at(-1).x,0,nav.P.at(-1).z)}Object.assign(st,{mode,x:0,z:0,v:0,vs:0,placed:false});fix=null;snapCam=true;setTime(autoTime());$('street').textContent='Carregando mapa…'}
 async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.mode!=='home')wake()});
 function show(drive){$('home').hidden=drive;$('hud').hidden=!drive;$('pad').hidden=st.mode!=='sim'||!!nav?.auto}
@@ -702,7 +703,7 @@ function onFix(p){
 function gpsErr(e){
   if(e.code===1){stop();say('Localização bloqueada. Libere em Ajustes > Privacidade > Serviços de Localização > Safari e abra de novo.')}
   else if(st.mode==='wait')say('Ainda sem sinal de GPS. Tente perto de uma janela ou na rua.')}
-function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release?.().catch(()=>{});lock=null;wantNav=null;endNav();closeReal();phClear();phPlan=null;clearLabels();clearRoad();closeMenu();closeRep();for(const k in key)key[k]=false;st.mode='home';st.v=0;say('');show(false);rain=false;setTime('dia')}
+function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release?.().catch(()=>{});lock=null;wantNav=null;endNav();closeReal();phClear();fxClear();phPlan=null;clearLabels();clearRoad();closeMenu();closeRep();for(const k in key)key[k]=false;st.mode='home';st.v=0;say('');show(false);rain=false;setTime('dia')}
 $('goGps').onclick=()=>{
   if(!isSecureContext||!navigator.geolocation)return say('O GPS só funciona com a página aberta por um link https.');
   if(watch!=null)navigator.geolocation.clearWatch(watch);
@@ -973,8 +974,94 @@ $('bar').onclick=openFind;$('bExit').onclick=stop;
 $('bWaze').onclick=()=>{if(st.mode==='gps'&&st.v>2.5)return say('Pare o carro para abrir o trânsito.',4000);const [a,b]=toGeo(st.x,st.z),d=nav?.dest;$('wzF').src=`https://embed.waze.com/pt-BR/iframe?zoom=15&lat=${a.toFixed(5)}&lon=${b.toFixed(5)}&pin=1`;$('wzL').href=d?`https://waze.com/ul?ll=${d.lat},${d.lon}&navigate=yes`:`https://waze.com/ul?ll=${a.toFixed(6)},${b.toFixed(6)}&z=10`;$('wzL').textContent=d?'Ir com o Waze':'Abrir o Waze';$('wz').hidden=false};
 $('wzX').onclick=()=>{$('wz').hidden=true;$('wzF').src='about:blank'};
 
+/* ---------- Mapa real: fachadas projetadas das fotos do Mapillary nos prédios 3D ---------- */
+// Cada foto tem posição, rotação e lente. A parede é "fotografada de volta": para cada ponto dela, busca-se o pixel correspondente.
+let modo=store.get('modo','')||(store.get('mly','')?'real':'3d');const fxOn=()=>modo==='real';
+const FN=128,FS=256,fxData=new Uint8Array(FN*FS*FS*4),fxTex=new T.DataArrayTexture(fxData,FS,FS,FN);
+fxTex.format=T.RGBAFormat;fxTex.colorSpace=T.SRGBColorSpace;fxTex.minFilter=T.LinearMipmapLinearFilter;fxTex.magFilter=T.LinearFilter;fxTex.generateMipmaps=true;fxTex.anisotropy=4;fxTex.needsUpdate=true;
+const fxGeo=new T.BufferGeometry(),fxP=new Float32Array(FN*12),fxU=new Float32Array(FN*12);{const ix=[];for(let i=0;i<FN;i++){const k=i*4;ix.push(k,k+1,k+2,k,k+2,k+3);[[0,0],[1,0],[1,1],[0,1]].forEach(([u,v],j)=>fxU.set([u,v,i],(k+j)*3))}fxGeo.setAttribute('position',new T.BufferAttribute(fxP,3).setUsage(T.DynamicDrawUsage));fxGeo.setAttribute('uvl',new T.BufferAttribute(fxU,3));fxGeo.setIndex(ix)}
+const fxMat=new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,uniforms:{map:{value:fxTex},expo:{value:1},dim:{value:new T.Vector3(1,1,1)},fc:{value:new T.Color},fn:{value:100},ff:{value:600}},
+  vertexShader:'in vec3 uvl;out vec3 w;out float d;void main(){w=uvl;vec4 p=modelViewMatrix*vec4(position,1.);d=-p.z;gl_Position=projectionMatrix*p;}',
+  // desfaz a curva de tons ACES para a cor da foto sair como ela é
+  fragmentShader:'precision highp sampler2DArray;uniform sampler2DArray map;uniform float expo,fn,ff;uniform vec3 dim,fc;in vec3 w;in float d;out vec4 o;void main(){vec3 y=min(texture(map,w).rgb*dim*.92,.8);vec3 a=1.-.983729*y,b=.0245786-.432951*y,c=-(.000090537+.238081*y);vec3 v=(-b+sqrt(b*b-4.*a*c))/(2.*a);o=vec4(mix(v*.6/expo,fc,smoothstep(fn,ff,d)),1.);}'});
+const fxMesh=new T.Mesh(fxGeo,fxMat);fxMesh.frustumCulled=false;fxMesh.visible=false;scene.add(fxMesh);
+const fxCell=new Map,fxTried=new Map,fxImg=new Map,fxFree=[...Array(FN).keys()],fxSlots=[];let fxKeys=new Set,fxReal=new Map,fxRun=0,fxDirty=new Set,fxTexT=0,fxUp=false,fxGen=0,fxT0=0,fxCount=0,fxHsave=0,fxRb=0;
+idb('readonly',o=>o.getAllKeys(IDBKeyRange.bound('fx:','fx;'))).then(k=>k.forEach(q=>fxKeys.add(q.slice(3)))).catch(()=>{});
+idb('readonly',o=>o.get('fh:0')).then(v=>{if(v)for(const [k,q] of v)if(!fxReal.has(k))fxReal.set(k,q)}).catch(()=>{});
+const slot=()=>new Promise(r=>fxSlots.push(r));
+const bidOf=(t,q)=>Math.round((t.tx+q.cx/org.S)*2000)+':'+Math.round((t.ty+q.cz/org.S)*2000);
+/* câmera de uma foto */
+function pose(m){const g=(m.computed_geometry||m.geometry).coordinates,p=toLocal(g[1],g[0]),a=(m.computed_compass_angle??m.compass_angle??0)*PI/180,flat=[[Math.cos(a),-Math.sin(a),0],[0,0,-1],[Math.sin(a),Math.cos(a),0]];let M_=flat;
+  const r=m.computed_rotation;if(r?.length===3){const th=Math.hypot(...r);if(th>1e-6){const [x,y,z]=r.map(v=>v/th),c=Math.cos(th),s=Math.sin(th),k=1-c;const Q=[[c+x*x*k,x*y*k-z*s,x*z*k+y*s],[y*x*k+z*s,c+y*y*k,y*z*k-x*s],[z*x*k-y*s,z*y*k+x*s,c+z*z*k]],f=Q[2];
+      // só usa a rotação se ela concordar com a bússola e estiver quase na horizontal
+      if(Math.abs(angDiff(Math.atan2(f[0],f[1]),a))<.6&&Math.abs(f[2])<.4&&Q[1][2]<-.8)M_=Q}}
+  const ty=m.camera_type||'perspective',cp_=m.camera_parameters||[];return{x:p.x,z:p.z,R:M_,pano:/equirect|spherical/.test(ty),fish:ty==='fisheye',f:cp_[0]>.2&&cp_[0]<4?cp_[0]:.85,k1:cp_[1]||0,k2:cp_[2]||0,org}}
+async function fxPhoto(o){let q=fxImg.get(o.id);if(q){fxImg.delete(o.id);fxImg.set(o.id,q);return q}
+  q=(async()=>{const m=await getJ(`https://graph.mapillary.com/${o.id}?fields=${o.pano?'thumb_2048_url':'thumb_1024_url'},geometry,computed_geometry,computed_rotation,compass_angle,computed_compass_angle,camera_parameters,camera_type,creator,captured_at&access_token=${encodeURIComponent(mly())}`),im=new Image;im.crossOrigin='anonymous';im.src=m.thumb_2048_url||m.thumb_1024_url;await im.decode();await slot();
+    const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,w,h).data;c.width=0;
+    // linha do céu por coluna: desce do topo enquanto a cor for lisa e clara, ignorando fios
+    const sk=new Float32Array(Math.ceil(w/4)),st_=Math.max(1,h>>8),need=Math.ceil(h/st_*.035);let lum=0,ln=0;for(let i=0;i<sk.length;i++){const x=Math.min(w-1,i*4+1);let end=0,run=0,pl=-1;for(let y=0;y<h*.75;y+=st_){const k=(y*w+x)*4,r=d[k],G_=d[k+1],b=d[k+2],l=(r+G_*2+b)/4,sky_=l>105&&b>=r-12&&b>=G_-14&&(pl<0||Math.abs(l-pl)<26);if(sky_){end=y+st_;run=0;pl=l}else if(++run>=need)break}sk[i]=end}
+    for(let k=0;k<d.length;k+=4*997){lum+=d[k+1];ln++}
+    return{d,w,h,sk,dark:lum/ln<48,by:m.creator?.username||'',t:+m.captured_at,...pose(m)}})();
+  fxImg.set(o.id,q);q.catch(()=>setTimeout(()=>fxImg.get(o.id)===q&&fxImg.delete(o.id),20000));while(fxImg.size>12)fxImg.delete(fxImg.keys().next().value);return q}
+/* pixel da foto onde cai um ponto; o=[px,py] */
+const uvp=[0,0];function shoot(F,X,Y,Z_){if(F.pano){uvp[0]=(Math.atan2(X,Z_)/(2*PI)+.5)*F.w;uvp[1]=(.5+Math.atan2(Y,Math.hypot(X,Z_))/PI)*F.h;return uvp[1]<F.h*.8}
+  if(Z_<.4)return false;let x=X/Z_,y=Y/Z_,r2=x*x+y*y,k;if(F.fish){const r=Math.sqrt(r2)||1e-6,t=Math.atan(r),q=t*t;k=t/r*(1+q*(F.k1+q*F.k2))}else{if(r2>3||1+3*F.k1*r2+5*F.k2*r2*r2<.15)return false;k=1+r2*(F.k1+r2*F.k2)}
+  const m=Math.max(F.w,F.h)*F.f*k;uvp[0]=x*m+F.w/2;uvp[1]=y*m+F.h/2;return uvp[0]>1&&uvp[0]<F.w-2&&uvp[1]>1&&uvp[1]<F.h*.94}
+const CAMH=1.75,toCam=(F,x,y,z)=>{const e=x-F.x,n=-(z-F.z),u=y-CAMH,R_=F.R;return[R_[0][0]*e+R_[0][1]*n+R_[0][2]*u,R_[1][0]*e+R_[1][1]*n+R_[1][2]*u,R_[2][0]*e+R_[2][1]*n+R_[2][2]*u]};
+const isSky=(F,x,y)=>y<F.sk[Math.min(F.sk.length-1,x/4|0)]+1;
+/* fotos que enxergam um ponto da parede */
+function fxSee(x,z,nx,nz){const X=org.x+x/org.S,Y=org.y+z/org.S,cx=Math.floor(X*60),cy=Math.floor(Y*60),L=[];
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const t=MT.get(Math.floor((cx+i)/60)+':'+Math.floor((cy+j)/60));for(const o of t?.m?.get(cx+i+':'+(cy+j))||[]){const dx=(o.X-X)*org.S,dz=(o.Y-Y)*org.S,d=Math.hypot(dx,dz);if(d<2.5||d>38)continue;const cs=(dx*nx+dz*nz)/d;if(cs<.2)continue;if(!o.pano&&Math.abs(angDiff(Math.atan2(-dx,dz),o.a))>.68)continue;
+      const den=(o.pano?326:820)/d*cs;L.push({o,d,dx,dz,v:Math.min(den,34)+cs*14-Math.min(6,(Date.now()-o.t)/YEAR)+o.q*4})}}
+  L.sort((a,b)=>b.v-a.v);const out=[];for(const q of L){if(out.length>=3)break;if(out.some(p=>Math.hypot(p.dx-q.dx,p.dz-q.dz)<2.5))continue;let ok=true;for(let s=5.5;s<q.d-1&&ok;s+=2)if(solid(x+q.dx*s/q.d,z+q.dz*s/q.d))ok=false;if(ok)out.push(q)}return out}
+/* pinta um pedaço de parede de 256 x 256 */
+function bake(s,Fs,out){const N=FS,st2=new Uint8Array(N*N);let good=0,sky_=0,R0=0,G0=0,B0=0;const ax=s.ax,az=s.az,dx=s.bx-ax,dz=s.bz-az,dy=s.y1-s.y0,A=Fs.map(F=>{const o=toCam(F,ax,s.y0,az),u=toCam(F,ax+dx,s.y0,az+dz),v=toCam(F,ax,s.y0+dy,az);return[o,u.map((q,i)=>q-o[i]),v.map((q,i)=>q-o[i])]});
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i+.5)/N,v=(j+.5)/N,k=j*N+i;let sk=false;for(let f=0;f<Fs.length;f++){const F=Fs[f],[o,U,V]=A[f];if(!shoot(F,o[0]+U[0]*u+V[0]*v,o[1]+U[1]*u+V[1]*v,o[2]+U[2]*u+V[2]*v))continue;const px=uvp[0],py=uvp[1];if(isSky(F,px,py)){sk=true;break}
+      const x0=Math.min(F.w-2,px|0),y0=Math.min(F.h-2,py|0),fx=px-x0,fy=py-y0,a=(y0*F.w+x0)*4,b=a+F.w*4,D=F.d,w0=(1-fx)*(1-fy),w1=fx*(1-fy),w2=(1-fx)*fy,w3=fx*fy,r=D[a]*w0+D[a+4]*w1+D[b]*w2+D[b+4]*w3,g=D[a+1]*w0+D[a+5]*w1+D[b+1]*w2+D[b+5]*w3,c=D[a+2]*w0+D[a+6]*w1+D[b+2]*w2+D[b+6]*w3;out[k*4]=r;out[k*4+1]=g;out[k*4+2]=c;out[k*4+3]=255;st2[k]=1;good++;R0+=r;G0+=g;B0+=c;break}
+    if(!st2[k]&&sk){st2[k]=2;sky_++}}
+  if(good<N*N*.45||good<(N*N-sky_)*.6)return null;R0/=good;G0/=good;B0/=good;
+  // completa céu e bordas com a cor da própria parede
+  for(let i=0;i<N;i++){let l=-1;const fill=(j,q)=>{const k=(j*N+i)*4,e=(q*N+i)*4,m=clamp(Math.abs(j-q)/50,0,1);out[k]=mix(out[e],R0,m);out[k+1]=mix(out[e+1],G0,m);out[k+2]=mix(out[e+2],B0,m);out[k+3]=255};let first=-1;for(let j=0;j<N;j++){if(st2[j*N+i]===1){if(first<0)first=j;l=j}else if(l>=0)fill(j,l)}
+    if(first<0)for(let j=0;j<N;j++){const k=(j*N+i)*4;out[k]=R0;out[k+1]=G0;out[k+2]=B0;out[k+3]=255}else for(let j=0;j<first;j++)fill(j,first)}
+  const l=(R0+G0*2+B0)/4,g=clamp(l<80?80/l:l>185?185/l:1,.8,1.6);if(g!==1)for(let k=0;k<N*N*4;k++)if((k&3)<3)out[k]=Math.min(255,out[k]*g);
+  return[R0*g,G0*g,B0*g]}
+/* altura real: onde o céu começa acima da parede */
+function roofAt(s,F){const H=[];for(let i=0;i<9;i++){const u=(i+.5)/9,x=mix(s.ax,s.bx,u),z=mix(s.az,s.bz,u);let h=null;for(let y=2;y<15;y+=.25){if(!shoot(F,...toCam(F,x,y,z)))break;if(isSky(F,uvp[0],uvp[1])){h=y;break}}if(h!=null)H.push(h)}if(H.length<6)return null;H.sort((a,b)=>a-b);const m=H[H.length>>1];return H[H.length-2]-H[1]<2.2&&m>=2.4?m:null}
+/* fila */
+function fxPut(s,data,by,id){let L=fxFree.pop();if(L==null){let far=null,fd=0;for(const c of fxCell.values()){const d=Math.hypot(c.x-st.x,c.z-st.z)*(((c.x-st.x)*Math.sin(st.h)-(c.z-st.z)*Math.cos(st.h))<0?1.6:1);if(d>fd){fd=d;far=c}}if(!far||fd<Math.hypot(s.x-st.x,s.z-st.z)+6)return false;fxDrop(far);L=fxFree.pop()}
+  fxData.set(data,L*FS*FS*4);fxTex.addLayerUpdate(L);fxUp=true;const o=.07,x=s.nx*o,z=s.nz*o;fxP.set([s.ax+x,s.y0,s.az+z,s.bx+x,s.y0,s.bz+z,s.bx+x,s.y1,s.bz+z,s.ax+x,s.y1,s.az+z],L*12);fxCell.set(s.key,{key:s.key,L,x:s.x,z:s.z,by,id,wait:true});return true}
+function fxDrop(c){fxP.fill(0,c.L*12,c.L*12+12);fxGeo.attributes.position.needsUpdate=true;fxFree.push(c.L);fxCell.delete(c.key)}
+function fxClear(){fxGen++;for(const c of [...fxCell.values()])fxDrop(c);fxTried.clear();fxDirty.clear();fxImg.clear();fxT0=0}
+const fxNote=(b,v)=>{fxReal.set(b,{...fxReal.get(b),...v});clearTimeout(fxHsave);fxHsave=setTimeout(()=>idb('readwrite',o=>o.put([...fxReal].slice(-20000),'fh:0')).catch(()=>{}),4000)};
+const fxC=document.createElement('canvas');fxC.width=fxC.height=FS;const fxG=fxC.getContext('2d',{willReadFrequently:true});
+async function fxJob(s){const gen=fxGen;
+  if(fxKeys.has(s.key)){const r=await idb('readonly',o=>o.get('fx:'+s.key));if(r?.b){const u=URL.createObjectURL(r.b),im=new Image;im.src=u;try{await im.decode();await slot();if(gen!==fxGen)return;fxG.drawImage(im,0,0);if(!fxPut(s,fxG.getImageData(0,0,FS,FS).data,r.by,r.id))fxTried.delete(s.key);return}finally{URL.revokeObjectURL(u)}}}
+  if(!s.see.length)return;const r=(await Promise.allSettled(s.see.map(q=>fxPhoto(q.o)))).map((q,i)=>({q,i})).filter(q=>q.q.status==='fulfilled'&&!q.q.value.dark);if(!r.length||gen!==fxGen)return;const Fs=r.map(q=>q.q.value).filter(F=>F.org===org);if(!Fs.length)return;await slot();if(gen!==fxGen)return;
+  const K=fxReal.get(s.bid);if(s.unk&&!K?.h){for(const F of Fs){const h=roofAt(s,F);if(h!=null){const v=clamp(h,2.8,13);fxNote(s.bid,{h:v});if(Math.abs(v-s.h)>.5){fxDirty.add(s.C);fxTried.delete(s.key);return}break}}}
+  const out=new Uint8ClampedArray(FS*FS*4),c=bake(s,Fs,out);if(!c)return;if(!K?.c){fxNote(s.bid,{c:'#'+c.map(v=>Math.round(clamp(v*1.12,40,255)).toString(16).padStart(2,'0')).join('')});fxDirty.add(s.C)}
+  const by=[...new Set(Fs.map(F=>F.by).filter(Boolean))].join(', ');fxCount++;if(!fxPut(s,out,by,s.see[r[0].i].o.id))fxTried.delete(s.key);
+  if(fxKeys.size<9000){fxG.putImageData(new ImageData(out,FS,FS),0,0);const b=await new Promise(k=>fxC.toBlob(k,'image/jpeg',.82));if(b)idb('readwrite',o=>o.put({b,by,id:s.see[r[0].i].o.id},'fx:'+s.key)).then(()=>fxKeys.add(s.key)).catch(()=>{})}}
+function fxScan(){const now=performance.now(),S=org.S,cs=S/CH,L=[],R0=125;
+  for(const d of[0,Math.max(120,st.v*14)]){const [la,lo]=toGeo(st.x+Math.sin(st.h)*d,st.z-Math.cos(st.h)*d);if(mly())pts(Math.floor(mx(lo))+':'+Math.floor(my(la)))}
+  for(const t of tiles.values()){if(!t.ok)continue;const ox=t.g.position.x,oz=t.g.position.z;t.ch.forEach((C,ci)=>{if(!C.W||!C.g)return;if(Math.abs(ox+(ci%CH+.5)*cs-st.x)>cs/2+R0||Math.abs(oz+((ci/CH|0)+.5)*cs-st.z)>cs/2+R0)return;
+    for(const w of C.W){const mx_=(w.a[0]+w.e[0])/2+ox,mz=(w.a[1]+w.e[1])/2+oz,d=Math.hypot(mx_-st.x,mz-st.z);if(d>R0)continue;const f=(mx_-st.x)*Math.sin(st.h)-(mz-st.z)*Math.cos(st.h),n=Math.ceil(w.l/13),rows=Math.min(2,Math.ceil((w.y1-w.y0)/13)),hh=Math.min(13,(w.y1-w.y0)/rows);
+      for(let i=0;i<n;i++)for(let j=0;j<rows;j++){const key=w.bid+'/'+w.i+'/'+i+'/'+j+'/'+Math.round(w.y1*2);if(fxCell.has(key))continue;const tr=fxTried.get(key);if(tr&&now-tr<45000)continue;L.push({w,i,j,n,hh,key,ox,oz,C,d:d+(f<-15?60:0)+j*12})}}})}
+  L.sort((a,b)=>a.d-b.d);let looked=0;for(const q of L){if(fxRun>=4||looked>60)break;const {w,i,n,ox,oz}=q,p=k=>[mix(w.a[0],w.e[0],k)+ox,mix(w.a[1],w.e[1],k)+oz],[ax,az]=p(i/n),[bx,bz]=p((i+1)/n),x=(ax+bx)/2,z=(az+bz)/2,s={key:q.key,bid:w.bid,C:q.C,ax,az,bx,bz,x,z,nx:w.nx,nz:w.nz,y0:w.y0+q.j*q.hh,y1:w.y0+(q.j+1)*q.hh,h:w.y1,unk:w.unk};looked++;
+    s.see=fxKeys.has(q.key)?[]:fxSee(x,z,w.nx,w.nz);const t=MT.get(Math.floor(org.x+x/org.S)+':'+Math.floor(org.y+z/org.S));if(!fxKeys.has(q.key)&&!t?.m)continue;fxTried.set(q.key,now);if(!s.see.length&&!fxKeys.has(q.key))continue;fxRun++;fxJob(s).catch(e=>console.warn('fachada',e)).finally(()=>fxRun--)}
+  if(fxTried.size>6000)fxTried.clear();
+  for(const c of [...fxCell.values()])if(Math.hypot(c.x-st.x,c.z-st.z)>260)fxDrop(c)}
+function fxTick(now){const on=fxOn()&&st.placed&&(st.mode==='gps'||st.mode==='sim');fxMesh.visible=on;if(!on){while(fxSlots.length)fxSlots.shift()();return}
+  if(!fxT0){fxT0=now;fxCount=0;if(!mly()&&!fxKeys.size)say('Para o mapa real, ative as fotos no menu.',4000)}
+  if(tick%20===7&&!pending)fxScan();fxSlots.shift()?.();
+  if(fxUp&&now-fxTexT>700){fxTexT=now;fxUp=false;fxTex.needsUpdate=true;fxGeo.attributes.position.needsUpdate=true}
+  // refaz o quarteirão quando descobre altura ou cor reais, um por vez
+  if(fxDirty.size&&now-fxRb>(st.v>12?3500:1800)){fxRb=now;let b=null,bd=1e9;for(const t of tiles.values())t.ch?.forEach((C,i)=>{if(!fxDirty.has(C)||!C.g)return;const d=Math.hypot(t.g.position.x+(i%CH+.5)*org.S/CH-st.x,t.g.position.z+((i/CH|0)+.5)*org.S/CH-st.z);if(d<bd){bd=d;b=[t,i,C]}});if(b){fxDirty.delete(b[2]);dropChunk(b[2]);buildChunk(b[0],b[1]);const ks=new Set(b[2].W.map(w=>w.bid+'/'+Math.round(w.y1*2))),bs=new Set(b[2].W.map(w=>w.bid));for(const c of [...fxCell.values()]){const p=c.key.split('/');if(bs.has(p[0])&&!ks.has(p[0]+'/'+p[4]))fxDrop(c)}}else fxDirty.clear()}
+  if(tick%60===0){const u=fxMat.uniforms,n=TIMES[timeName].night;u.expo.value=R.toneMappingExposure;u.fc.value.copy(scene.fog.color);u.fn.value=scene.fog.near;u.ff.value=scene.fog.far;n>.9?u.dim.value.set(.13,.15,.22):n>.1?u.dim.value.set(.8,.6,.48):u.dim.value.setScalar(rain?.62:1);
+    const by=new Map;for(const c of fxCell.values())if(c.by&&Math.hypot(c.x-st.x,c.z-st.z)<90)for(const b of c.by.split(', '))by.set(b,(by.get(b)||0)+1);const N_=[...by].sort((a,b)=>b[1]-a[1]).map(b=>'@'+b[0]);$('fxBy').textContent=N_.length?' Mapillary CC BY-SA '+N_[0]:'';$('fxAll').textContent=N_.length?'Fachadas adaptadas de fotos do Mapillary, CC BY-SA, de '+N_.join(', ')+'.':''}}
+
 /* ---------- Fotos da rua: percurso com imagens abertas do Mapillary (CC BY-SA) ---------- */
-let phOn=store.get('fotos','')==='1',phShow=false,phPlan=null,phC=null,phN=null,phOd=0,phSave=null,phBad='';
+let phOn=modo==='fotos',phShow=false,phPlan=null,phC=null,phN=null,phOd=0,phSave=null,phBad='';
 const mly=()=>store.get('mly',''),MT=new Map,phEl=$('ph'),YEAR=365.25*864e5;
 // posições das fotos de um bloco do mapa, agrupadas em células de cerca de 40 m
 const pCell=(X,Y)=>Math.floor(X*60)+':'+Math.floor(Y*60);
@@ -1007,8 +1094,8 @@ async function phUrl(f){if(f.by==null||!f.u){const s=await idb('readonly',o=>o.g
 // foto 360°: recorta a vista para a frente do carro (90° de largura)
 const flatC=document.createElement('canvas');function flatten(im,out,turn){const w=im.naturalWidth,h=im.naturalHeight,g=(flatC.width=w,flatC.height=h,flatC.getContext('2d',{willReadFrequently:true}));g.drawImage(im,0,0);const S=new Uint32Array(g.getImageData(0,0,w,h).data.buffer),W_=out.width=800,H=out.height=600,o=out.getContext('2d'),D=o.createImageData(W_,H),T_=new Uint32Array(D.data.buffer),f=W_/2;
   for(let x=0;x<W_;x++){const dx=x-W_/2+.5,lon=turn+Math.atan2(dx,f),l=Math.hypot(dx,f);let sx=Math.floor((lon/(2*PI)+.5)*w)%w;if(sx<0)sx+=w;for(let y=0;y<H;y++){const sy=Math.min(h-1,Math.floor((Math.atan2(y-H/2+.5,l)/PI+.5)*h));T_[y*W_+x]=S[sy*w+sx]}}o.putImageData(D,0,0)}
-function phLoad(f){if(f.im||f.bad)return;const pano=f.turn!=null,im=new Image,el=f.im=pano?document.createElement('canvas'):im;im.alt='';im.decoding='async';if(pano)im.crossOrigin='anonymous';phEl.append(el);phUrl(f).then(u=>{f.src=u;im.src=u;return im.decode()}).then(()=>{if(f.im!==el)return;if(pano)flatten(im,el,f.turn);f.ok=true}).catch(e=>{if(f.im!==el)return;console.warn('foto',e);f.bad=true;phDrop(f)})}
-function phDrop(f){if(!f?.im)return;if(f.blob&&f.src)URL.revokeObjectURL(f.src);f.im.remove();f.im=null;f.ok=false}
+function phLoad(f){if(!phOn){f.ok=true;return}if(f.im||f.bad)return;f.ok=false;const pano=f.turn!=null,im=new Image,el=f.im=pano?document.createElement('canvas'):im;im.alt='';im.decoding='async';if(pano)im.crossOrigin='anonymous';phEl.append(el);phUrl(f).then(u=>{f.src=u;im.src=u;return im.decode()}).then(()=>{if(f.im!==el)return;if(pano)flatten(im,el,f.turn);f.ok=true}).catch(e=>{if(f.im!==el)return;console.warn('foto',e);f.bad=true;phDrop(f)})}
+function phDrop(f){if(f)f.ok=false;if(!f?.im)return;if(f.blob&&f.src)URL.revokeObjectURL(f.src);f.im.remove();f.im=null;f.ok=false}
 const phLive=new Set;
 function phClear(){for(const f of phLive)phDrop(f);phLive.clear();phC=phN=null;setShow(false)}
 function setShow(v){if(phShow===v)return;phShow=v;document.body.classList.toggle('photo',v);snapCam=true}
@@ -1017,9 +1104,9 @@ function ahead2(x,z,h,a0,a1,seq,s0,wide=13){const X=org.x+x/org.S,Y=org.y+z/org.
   for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){const k=Math.floor((cx+i)/60)+':'+Math.floor((cy+j)/60),t=MT.get(k);for(const o of t?.m?.get(cx+i+':'+(cy+j))||[]){const hd=o.pano?0:Math.abs(angDiff(o.a,h));if(hd>.6)continue;const dx=(o.X-X)*org.S,dy=(o.Y-Y)*org.S,al=dx*Math.sin(h)-dy*Math.cos(h),la=Math.abs(dx*Math.cos(h)+dy*Math.sin(h));if(al<a0||al>a1||la>wide+Math.max(0,al)*.06)continue;const v=cost(o,la,al-Math.max(a0,0),hd,seq);if(v<bc){bc=v;b={id:o.id,s:s0+al,t:o.t,seq:o.seq,a:o.pano?h:o.a,turn:o.pano?angDiff(h,o.a):null,x:x+dx,z:z+dy}}}}return b}
 let phWas=0;
 function photoTick(dt){
-  const usable=phOn&&st.placed&&mly()&&st.mode!=='real'&&st.mode!=='home';if(!usable){if(phShow||phLive.size)phClear();return}
+  const usable=(phOn||tour)&&st.placed&&mly()&&st.mode!=='real'&&st.mode!=='home';if(!usable){if(phShow||phLive.size)phClear();return}
   phOd+=Math.max(0,st.v)*dt;
-  if(nav&&phPlan?.route!==nav.route){phClear();const r=nav.route,me=phPlan={route:r,F:null};planPhotos(r).then(p=>{if(phPlan===me){phPlan=p;if(!p.F.length)say('Sem fotos neste caminho. Fica o mapa 3D.',5000)}}).catch(e=>{console.warn(e);if(phPlan!==me)return;say(e.message==='token'?'O Mapillary recusou o token. Troque no menu, em Fotos da rua.':'As fotos não carregaram. Fica o mapa 3D.',6000);setTimeout(()=>{if(phPlan===me)phPlan=null},30000)})}
+  if(nav&&phPlan?.route!==nav.route){phClear();const r=nav.route,me=phPlan={route:r,F:null};planPhotos(r).then(p=>{if(phPlan===me){phPlan=p;if(!p.F.length)say('Sem fotos neste caminho. Fica o mapa 3D.',5000)}}).catch(e=>{console.warn(e);if(phPlan!==me)return;say(e.message==='token'?'O Mapillary recusou o token. Troque no menu, em Mapa real.':'As fotos não carregaram. Fica o mapa 3D.',6000);setTimeout(()=>{if(phPlan===me)phPlan=null},30000)})}
   const v=Math.abs(st.v),gap=Math.max(7,v*.8),F=nav?phPlan?.F:null,K=nav&&phPlan?.total?nav.total/phPlan.total:1;let s,next;
   if(nav){if(!F)return;s=nav.s/K;const from=(a,b)=>{let i=0,n=F.length;while(i<n){const m=i+n>>1;F[m].s<a?i=m+1:n=m}while(i<F.length&&F[i].bad)i++;return F[i]&&F[i].s<=b?F[i]:null};next=f=>from(f.s+gap,f.s+48+v);
     if(!phC||phC.free||phC.s<s-50-v||phC.s>s+25){phC=from(s-10,s+14);phN=null}}
@@ -1032,7 +1119,7 @@ function photoTick(dt){
   if(phN&&s>=phN.s&&(phN.ok||s>phN.s+30)){phC=phN;phN=next(phC)}
   if(tick%12===0||!phLive.has(phC)){const want=new Set([phC]);let f=phN;for(let i=0;i<5&&f;i++){want.add(f);f=F?next(f):f===phN&&i<1?(phN.nx??=next(f)):null}for(const q of phLive)if(!want.has(q)){phDrop(q);phLive.delete(q)}for(const q of want){phLive.add(q);phLoad(q)}}
   if(phC.bad){phC=phN;phN=null;return}
-  setShow(!!phC.ok);if(!phC.ok)return;
+  setShow(!!phC.ok&&phOn&&!!phC.im);if(!phShow)return;
   const k=phN?clamp((s-phC.s)/(phN.s-phC.s),0,1):0,z=f=>clamp(1.14/(1-clamp(s-f.s,-40,24)/60),1,1.7),mixN=phN?.ok?clamp((k-.5)/.45,0,1):0;
   for(const f of phLive)if(f.im){const o=f===phC?1:f===phN?mixN:0;f.im.style.opacity=o;f.im.style.zIndex=f===phN?2:1;if(o)f.im.style.transform=`scale(${z(f).toFixed(4)})`}
   if(tick%15===0||!$('phBy').textContent){const f=mixN>.5?phN:phC;$('phBy').textContent=`Mapillary, CC BY-SA${f.by?', @'+f.by:''}, ${new Date(f.t).toLocaleDateString('pt-BR',{month:'short',year:'numeric'})}`;$('phBy').href='https://www.mapillary.com/app/?pKey='+f.id}}
@@ -1044,21 +1131,22 @@ async function savePhotos(p){if(phSave){phSave.stop=true;return}const F=[];let l
   const me=phSave={stop:false};let ok=0,bad=0,i=0;const paint=()=>{$('pFS').textContent=`Parar (${ok} de ${F.length})`};paint();navigator.storage?.persist?.().catch(()=>{});
   const run=async()=>{while(i<F.length&&!me.stop&&!me.full){const f=F[i++];try{const had=await idb('readonly',o=>o.count('foto:'+f.id));if(!had){const g={id:f.id,t:f.t,turn:f.turn},u=await phUrl(g),r=await fetch(u);if(!r.ok)throw Error('img');const b=await r.blob();try{await idb('readwrite',o=>o.put({b,by:g.by,t:g.t},'foto:'+f.id))}catch(e){me.full=true;throw e}}ok++}catch(e){console.warn(e);if(++bad>25&&!ok)me.stop=true}paint()}};
   await Promise.all([run(),run(),run(),run()]);phSave=null;$('pFS').textContent=me.full?'Sem espaço no iPhone':me.stop?(ok?'Continuar salvando':'Não consegui salvar'):bad?`Salvas ${ok} fotos, ${bad} falharam`:`${ok} fotos salvas`}
-async function planCard(me){const box=$('pF');box.hidden=false;$('pFS').hidden=true;if(!mly()){$('pFT').textContent='Veja o caminho com fotos reais da rua.';$('pFA').hidden=false;return}$('pFA').hidden=true;$('pFT').textContent='Procurando fotos do caminho…';
+async function planCard(me){const box=$('pF');box.hidden=false;$('pFS').hidden=true;if(!mly()){$('pFT').textContent='Veja o caminho com as fachadas reais das ruas.';$('pFA').hidden=false;return}$('pFA').hidden=true;$('pFT').textContent='Procurando fotos do caminho…';
   try{const p=await planPhotos(me.r,q=>{if(plan===me)$('pFT').textContent=`Procurando fotos do caminho… ${Math.round(q*100)}%`});if(plan!==me)return;phPlan=p;const n=Math.round(p.cov*100);let c=0,l=-99;for(const f of p.F)if(f.s-l>=14){c++;l=f.s}
-    $('pFT').textContent=p.F.length?`Fotos da rua em ${n<1?'menos de 1':n}% do caminho. No resto, mapa 3D.`:'Nenhuma foto neste caminho. Fica o mapa 3D.';if(p.F.length){$('pFS').hidden=false;$('pFS').textContent=`Salvar para usar sem internet (cerca de ${Math.max(1,Math.round(c*.13))} MB)`}}
+    $('pFT').textContent=p.F.length?`Fotos da rua em ${n<1?'menos de 1':n}% do caminho. No resto, mapa 3D comum.${phOn?'':' Simule uma vez no Wi-Fi: as fachadas ficam salvas no iPhone.'}`:'Nenhuma foto neste caminho. Fica o mapa 3D comum.';if(p.F.length&&phOn){$('pFS').hidden=false;$('pFS').textContent=`Salvar para usar sem internet (cerca de ${Math.max(1,Math.round(c*.13))} MB)`}}
   catch(e){console.warn(e);if(plan!==me)return;$('pFT').textContent=e.message==='token'?'O Mapillary recusou o token.':'Não consegui procurar as fotos agora.';$('pFA').hidden=e.message!=='token'}}
 $('pFS').onclick=()=>{if(phPlan?.F&&plan&&phPlan.route===plan.r)savePhotos(phPlan)};
 /* ligar, desligar e token */
-const paintMap=()=>{$('m3').classList.toggle('on',!phOn);$('mF').classList.toggle('on',phOn);$('m3').setAttribute('aria-pressed',!phOn);$('mF').setAttribute('aria-pressed',phOn)};paintMap();
-function setPhoto(v){phOn=v;store.set('fotos',v?'1':'');paintMap()}
+const paintMap=()=>{for(const [b,k] of[['m3','3d'],['mR','real'],['mF','fotos']]){$(b).classList.toggle('on',modo===k);$(b).setAttribute('aria-pressed',modo===k)}};paintMap();
+function setMode(k){modo=k;store.set('modo',k);phOn=k==='fotos';if(!phOn)phClear();fxT0=0;paintMap()}
+function askMode(k){closeMenu();if(modo===k||!mly()){if(st.mode==='gps'&&st.v>2.5)return say('Pare o carro para configurar as fotos.',4000);mlyThen=()=>setMode(k);return openMly()}setMode(k);say(k==='real'?'Pintando os prédios com as fotos da rua…':'Onde não houver foto, aparece o mapa 3D.',4000)}
 let mlyThen=null;const openMly=()=>{$('mlE').textContent='';$('mlDel').hidden=!mly();$('mly').hidden=false};
-$('m3').onclick=()=>{setPhoto(false);closeMenu()};$('mF').onclick=()=>{closeMenu();if(phOn||!mly()){if(st.mode==='gps'&&st.v>2.5)return say('Pare o carro para configurar as fotos.',4000);return openMly()}setPhoto(true);say('Onde não houver foto, aparece o mapa 3D.',4000)};
+$('m3').onclick=()=>{setMode('3d');closeMenu()};$('mR').onclick=()=>askMode('real');$('mF').onclick=()=>askMode('fotos');
 $('pFA').onclick=openMly;$('mlX').onclick=()=>{mlyThen=null;$('mly').hidden=true};
-$('mlDel').onclick=()=>{store.set('mly','');MT.clear();phPlan=null;setPhoto(false);$('mlDel').hidden=true;$('mlE').textContent='Token removido.'};
+$('mlDel').onclick=()=>{store.set('mly','');MT.clear();phPlan=null;setMode('3d');$('mlDel').hidden=true;$('mlE').textContent='Token removido.'};
 $('mlF').onsubmit=async e=>{e.preventDefault();const v=$('mlT').value.trim();if(!/^MLY\|\d+\|\w{8,}$/.test(v))return $('mlE').textContent='Copie o Client Token inteiro. Ele começa com MLY|.';$('mlE').textContent='Conferindo…';
   try{const r=await fetch('https://tiles.mapillary.com/maps/vtp/mly1_public/2/14/6060/9289?access_token='+encodeURIComponent(v));if([400,401,403].includes(r.status))return $('mlE').textContent='O Mapillary recusou este token. Confira se copiou o Client Token inteiro.'}catch{return $('mlE').textContent='Sem conexão com o Mapillary. Tente de novo.'}
-  store.set('mly',v);$('mlT').value='';$('mly').hidden=true;MT.clear();phPlan=null;setPhoto(true);say('Fotos da rua ligadas.',4000);if(plan?.r)planCard(plan);const t=mlyThen;mlyThen=null;t?.()};
+  store.set('mly',v);$('mlT').value='';$('mly').hidden=true;MT.clear();phPlan=null;if(modo==='3d')setMode('real');say('Tudo pronto.',3000);if(plan?.r)planCard(plan);const t=mlyThen;mlyThen=null;t?.()};
 
 /* ---------- Explorar: mapa de onde há fotos e passeio automático ---------- */
 const REG=[['Zona Oeste',-23.5480,-46.7000,12.3],['Centro',-23.5460,-46.6390,13.2],['Osasco',-23.5330,-46.7850,12.6],['Parque Viana',-23.5390,-46.8600,12.9],['Barueri',-23.5080,-46.8750,12.6]];
@@ -1098,7 +1186,7 @@ async function xTap(px,py){if(xWait)return;const r=xc.getBoundingClientRect(),S=
     if(!xOpen)return;if(!b){$('xT').textContent='Não há foto aqui. Toque numa linha verde.';setTimeout(()=>{xWait=false;xDirty=true},2200);return}
     xWait=false;closeX();startTour(b)}
   catch(e){console.warn(e);$('xT').textContent=e.message==='mapillary token'?'O Mapillary recusou o token.':'Sem conexão com o Mapillary. Tente de novo.';setTimeout(()=>{xWait=false;xDirty=true},3000)}}
-function startTour(o){if(nav)endNav();if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null}wake();const lat=Math.atan(Math.sinh(PI*(1-2*o.Y/NZ)))*180/PI,lon=o.X/NZ*360-180;setPhoto(true);phClear();startAt(lat,lon,'sim');fix={x:0,z:0,h:o.a,v:0,t:performance.now(),acc:5};tour={h:o.a,wait:0};show(true);say('Passeio automático. Use os controles para dirigir você mesmo.',5000)}
+function startTour(o){if(nav)endNav();if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null}wake();const lat=Math.atan(Math.sinh(PI*(1-2*o.Y/NZ)))*180/PI,lon=o.X/NZ*360-180;if(modo==='3d')setMode('real');phClear();startAt(lat,lon,'sim');fix={x:0,z:0,h:o.a,v:0,t:performance.now(),acc:5};tour={h:o.a,wait:0};show(true);say('Passeio automático. Use os controles para dirigir você mesmo.',5000)}
 /* o carro segue as fotos uma a uma */
 function tourDrive(dt){if(key.gas||key.brake||key.left||key.right){tour=false;return false}
   if(tour.h!=null){st.x=st.z=0;st.h=tour.h;st.v=0;tour.h=null;snapCam=true}
@@ -1182,7 +1270,7 @@ function frame(now){
   for(const w of wheels){w.sp.rotation.x=-st.wa;w.g.rotation.y=w.f>0?-clamp(st.mode==='sim'?st.steer:(st.yaw||0)*2.7/Math.max(4,st.v),-.5,.5):0}
   car.rotation.order='YXZ';car.rotation.x=R3?R3.pitch||0:clamp((st.acc||0)*.003,-.03,.03);car.rotation.z=clamp((st.yaw||0)*st.v*.004,-.04,.04);
   const night=TIMES[timeName].night;M.tail.emissiveIntensity=(on&&((st.acc||0)<-1.2||key.brake)?3.2:night>.1?1.3:.4);if(isG()&&own)for(const m of own.userData.brake)m.emissiveIntensity=on&&((st.acc||0)<-1.2||key.brake)?(m.emissiveMap?14:2.6):night>.1?(m.emissiveMap?5:.7):(m.emissiveMap?1:0);
-  if(tick)photoTick(dt);
+  if(tick){photoTick(dt);fxTick(now)}
   // câmera
   const c=phShow&&camI!==3?PHCAM:R3?REALCAMS[camI%3]:on?CAMS[camI]:{d:cam.aspect<1?-8.6:-6.5,y:1.9,l:0,f:44};if(now-orbT>1800&&drag==null)orb*=Math.exp(-dt*3);
   if(!on)ch=st.h+.62+Math.sin(now*.0002)*.35;else ch=snapCam?st.h:ch+angDiff(st.h,ch)*(1-Math.exp(-dt*(camI===3&&!R3?14:4)));
