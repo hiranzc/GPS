@@ -986,9 +986,9 @@ const fxMat=new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,uniforms
   fragmentShader:'precision highp sampler2DArray;uniform sampler2DArray map;uniform float expo,fn,ff;uniform vec3 dim,fc;in vec3 w;in float d;out vec4 o;void main(){vec3 y=min(texture(map,w).rgb*dim*.92,.8);vec3 a=1.-.983729*y,b=.0245786-.432951*y,c=-(.000090537+.238081*y);vec3 v=(-b+sqrt(b*b-4.*a*c))/(2.*a);o=vec4(mix(v*.6/expo,fc,smoothstep(fn,ff,d)),1.);}'});
 const fxMesh=new T.Mesh(fxGeo,fxMat);fxMesh.frustumCulled=false;fxMesh.visible=false;scene.add(fxMesh);
 const fxCell=new Map,fxTried=new Map,fxImg=new Map,fxFree=[...Array(FN).keys()],fxSlots=[];let fxKeys=new Set,fxReal=new Map,fxRun=0,fxDirty=new Set,fxTexT=0,fxUp=false,fxGen=0,fxT0=0,fxCount=0,fxHsave=0,fxRb=0;
-idb('readwrite',o=>o.delete(IDBKeyRange.bound('fx:','fx;'))).catch(()=>{});
-idb('readonly',o=>o.getAllKeys(IDBKeyRange.bound('f2:','f2;'))).then(k=>k.forEach(q=>fxKeys.add(q.slice(3)))).catch(()=>{});
-idb('readonly',o=>o.get('fh:2')).then(v=>{if(v)for(const [k,q] of v)if(!fxReal.has(k))fxReal.set(k,q)}).catch(()=>{});
+idb('readwrite',o=>o.delete(IDBKeyRange.bound('f2:','f2;'))).catch(()=>{});
+idb('readonly',o=>o.getAllKeys(IDBKeyRange.bound('f3:','f3;'))).then(k=>k.forEach(q=>fxKeys.add(q.slice(3)))).catch(()=>{});
+idb('readonly',o=>o.get('fh:3')).then(v=>{if(v)for(const [k,q] of v)if(!fxReal.has(k))fxReal.set(k,q)}).catch(()=>{});
 const fxSeq=new Map;const slot=()=>new Promise(r=>fxSlots.push(r));
 const bidOf=(t,q)=>Math.round((t.tx+q.cx/org.S)*2000)+':'+Math.round((t.ty+q.cz/org.S)*2000);
 /* câmera de uma foto */
@@ -1001,10 +1001,10 @@ async function fxPhoto(o){let q=fxImg.get(o.id);if(q){fxImg.delete(o.id);fxImg.s
   q=(async()=>{const m=await getJ(`https://graph.mapillary.com/${o.id}?fields=thumb_2048_url,geometry,computed_geometry,computed_rotation,compass_angle,computed_compass_angle,camera_parameters,camera_type,creator,captured_at&access_token=${encodeURIComponent(mly())}`),im=new Image;im.crossOrigin='anonymous';im.src=m.thumb_2048_url;await im.decode();await slot();
     const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,w,h).data;c.width=0;
     // linha do céu por coluna: desce do topo enquanto a cor for lisa e clara, ignorando fios
-    const sk=new Float32Array(Math.ceil(w/4)),st_=Math.max(1,h>>8),need=Math.ceil(h/st_*.035);let lum=0,ln=0;for(let i=0;i<sk.length;i++){const x=Math.min(w-1,i*4+1);let end=0,run=0,pl=-1;for(let y=0;y<h*.75;y+=st_){const k=(y*w+x)*4,r=d[k],G_=d[k+1],b=d[k+2],l=(r+G_*2+b)/4,sky_=l>105&&b>=r-12&&b>=G_-14&&(pl<0||Math.abs(l-pl)<26);if(sky_){end=y+st_;run=0;pl=l}else if(++run>=need)break}sk[i]=end}
-    for(let k=0;k<d.length;k+=4*997){lum+=d[k+1];ln++}
+    const sk=new Float32Array(Math.ceil(w/4)),st_=Math.max(1,h>>8),need=Math.ceil(h/st_*.035);let lum=0,ln=0,mr=0,mb=0;for(let i=0;i<sk.length;i++){const x=Math.min(w-1,i*4+1);let end=0,run=0,pl=-1;for(let y=0;y<h*.75;y+=st_){const k=(y*w+x)*4,r=d[k],G_=d[k+1],b=d[k+2],l=(r+G_*2+b)/4,sky_=l>105&&b>=r-12&&b>=G_-14&&(pl<0||Math.abs(l-pl)<26);if(sky_){end=y+st_;run=0;pl=l}else if(++run>=need)break}sk[i]=end}
+    for(let k=0;k<d.length;k+=4*997){lum+=d[k+1];mr+=d[k];mb+=d[k+2];ln++}
     {const p=m.camera_parameters||[],fi=m.camera_type==='fisheye',f=p[0]>.2?p[0]:.85;fxSeq.set(o.seq,{half:fi?Math.min(1.12,.5/f*.98):Math.atan(.5/f)*.97,den:f*w})}
-    return{id:o.id,d,w,h,sk,dark:lum/ln<48,by:m.creator?.username||'',t:+m.captured_at,...pose(m)}})();
+    return{id:o.id,d,w,h,sk,dark:lum/ln<48||lum<(mr+mb)*.5*.87,by:m.creator?.username||'',t:+m.captured_at,...pose(m)}})();
   fxImg.set(o.id,q);q.catch(()=>setTimeout(()=>fxImg.get(o.id)===q&&fxImg.delete(o.id),20000));while(fxImg.size>10)fxImg.delete(fxImg.keys().next().value);return q}
 /* pixel da foto onde cai um ponto; o=[px,py] */
 const uvp=[0,0];function shoot(F,X,Y,Z_){if(F.pano){uvp[0]=(Math.atan2(X,Z_)/(2*PI)+.5)*F.w;uvp[1]=(.5+Math.atan2(Y,Math.hypot(X,Z_))/PI)*F.h;return uvp[1]<F.h*.8}
@@ -1035,17 +1035,17 @@ function fxPut(s,data,by,id){let L=fxFree.pop();if(L==null){let far=null,fd=0;fo
   fxData.set(data,L*FS*FS*4);fxTex.addLayerUpdate(L);fxUp=true;const o=.07,x=s.nx*o,z=s.nz*o;fxP.set([s.ax+x,s.y0,s.az+z,s.bx+x,s.y0,s.bz+z,s.bx+x,s.y1,s.bz+z,s.ax+x,s.y1,s.az+z],L*12);fxCell.set(s.key,{key:s.key,L,x:s.x,z:s.z,by,id,wait:true});return true}
 function fxDrop(c){fxP.fill(0,c.L*12,c.L*12+12);fxGeo.attributes.position.needsUpdate=true;fxFree.push(c.L);fxCell.delete(c.key)}
 function fxClear(){fxGen++;for(const c of [...fxCell.values()])fxDrop(c);fxTried.clear();fxDirty.clear();fxImg.clear();fxT0=0}
-const fxNote=(b,v)=>{fxReal.set(b,{...fxReal.get(b),...v});clearTimeout(fxHsave);fxHsave=setTimeout(()=>idb('readwrite',o=>o.put([...fxReal].slice(-20000),'fh:2')).catch(()=>{}),4000)};
+const fxNote=(b,v)=>{fxReal.set(b,{...fxReal.get(b),...v});clearTimeout(fxHsave);fxHsave=setTimeout(()=>idb('readwrite',o=>o.put([...fxReal].slice(-20000),'fh:3')).catch(()=>{}),4000)};
 const fxC=document.createElement('canvas');fxC.width=fxC.height=FS;const fxG=fxC.getContext('2d',{willReadFrequently:true});
 async function fxJob(s){const gen=fxGen;
-  if(fxKeys.has(s.key)){const r=await idb('readonly',o=>o.get('f2:'+s.key));if(r?.b){const u=URL.createObjectURL(r.b),im=new Image;im.src=u;try{await im.decode();await slot();if(gen!==fxGen)return;fxG.drawImage(im,0,0);if(!fxPut(s,fxG.getImageData(0,0,FS,FS).data,r.by,r.id))fxTried.delete(s.key);return}finally{URL.revokeObjectURL(u)}}}
+  if(fxKeys.has(s.key)){const r=await idb('readonly',o=>o.get('f3:'+s.key));if(r?.b){const u=URL.createObjectURL(r.b),im=new Image;im.src=u;try{await im.decode();await slot();if(gen!==fxGen)return;fxG.drawImage(im,0,0);if(!fxPut(s,fxG.getImageData(0,0,FS,FS).data,r.by,r.id))fxTried.delete(s.key);return}finally{URL.revokeObjectURL(u)}}}
   if(!s.see.length)return;const r=(await Promise.allSettled(s.see.map(q=>fxPhoto(q.o)))).map((q,i)=>({q,i})).filter(q=>q.q.status==='fulfilled'&&!q.q.value.dark);if(!r.length||gen!==fxGen)return;let Fs=r.map(q=>q.q.value).filter(F=>F.org===org);if(!Fs.length)return;
   // prefere uma foto só, que mostre a parede inteira, para não emendar imagens
   const cov=F=>{let n=0;for(let i=0;i<6;i++)for(let j=0;j<5;j++)if(shoot(F,...toCam(F,mix(s.ax,s.bx,(i+.5)/6),mix(s.y0,s.y1,(j+.5)/5),mix(s.az,s.bz,(i+.5)/6))))n++;return n/30};Fs=Fs.map((F,i)=>({F,c:cov(F),i})).filter(q=>q.c>.5).sort((a,b)=>(b.c>.96)-(a.c>.96)||(a.c>.96?a.i-b.i:b.c-a.c));if(!Fs.length)return;Fs=Fs[0].c>.96?[Fs[0].F]:Fs.map(q=>q.F);await slot();if(gen!==fxGen)return;
   const K=fxReal.get(s.bid);if(s.unk&&!K?.h){for(const F of Fs){const h=roofAt(s,F);if(h!=null){const v=clamp(h,2.8,13);fxNote(s.bid,{h:v});if(Math.abs(v-s.h)>.5){fxDirty.add(s.C);fxTried.delete(s.key);return}break}}}
   const out=new Uint8ClampedArray(FS*FS*4),c=bake(s,Fs,out);if(!c)return;if(!K?.c){fxNote(s.bid,{c:'#'+c.map(v=>Math.round(clamp(v*1.12,40,255)).toString(16).padStart(2,'0')).join('')});fxDirty.add(s.C)}
   const by=[...new Set(Fs.map(F=>F.by).filter(Boolean))].join(', ');fxCount++;if(!fxPut(s,out,by,(Fs[0].id)))fxTried.delete(s.key);
-  if(fxKeys.size<9000){fxG.putImageData(new ImageData(out,FS,FS),0,0);const b=await new Promise(k=>fxC.toBlob(k,'image/jpeg',.82));if(b)idb('readwrite',o=>o.put({b,by,id:(Fs[0].id)},'f2:'+s.key)).then(()=>fxKeys.add(s.key)).catch(()=>{})}}
+  if(fxKeys.size<9000){fxG.putImageData(new ImageData(out,FS,FS),0,0);const b=await new Promise(k=>fxC.toBlob(k,'image/jpeg',.82));if(b)idb('readwrite',o=>o.put({b,by,id:(Fs[0].id)},'f3:'+s.key)).then(()=>fxKeys.add(s.key)).catch(()=>{})}}
 function fxScan(){const now=performance.now(),S=org.S,cs=S/CH,L=[],R0=125;
   for(const d of[0,Math.max(120,st.v*14)]){const [la,lo]=toGeo(st.x+Math.sin(st.h)*d,st.z-Math.cos(st.h)*d);if(mly())pts(Math.floor(mx(lo))+':'+Math.floor(my(la)))}
   for(const t of tiles.values()){if(!t.ok)continue;const ox=t.g.position.x,oz=t.g.position.z;t.ch.forEach((C,ci)=>{if(!C.W||!C.g)return;if(Math.abs(ox+(ci%CH+.5)*cs-st.x)>cs/2+R0||Math.abs(oz+((ci/CH|0)+.5)*cs-st.z)>cs/2+R0)return;
