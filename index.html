@@ -191,6 +191,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
   <div class="row" id="cols"></div>
   <div id="own"><button id="bOwn">Importar carros</button><button id="bTurn" hidden>Girar</button><button id="bDel" hidden>Remover</button><input type="file" id="glb" multiple hidden></div>
   <button class="go" id="goFind">Para onde vamos?</button>
+  <a class="go b" href="itu/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Rua Marquês de Itu em 3D real</a>
   <div class="two"><button class="go b" id="goGps">Dirigir sem destino</button><button class="go b" id="goX2">Explorar cidade real</button></div>
   <div class="two"><button class="go b" id="goSim">Testar com controles</button><button class="go b" id="goReal">Cidade real (Google 3D)</button></div>
   <p>Ajuste tudo antes de sair e deixe o celular no suporte. As casas genéricas preenchem quadras sem prédios no mapa.</p>
@@ -663,7 +664,7 @@ async function parseCar(id,buf){
 function shine(){if(!envRT)return;const k=timeName==='noite'?3.4:timeName==='tarde'?1.1:.9,L=new Set([paint,glassM,gloss]);own?.traverse(q=>q.isMesh&&L.add(q.material));for(const m of L){if(!m.envMap)m.needsUpdate=true;m.envMap=envRT.texture;m.envMapIntensity=k}}
 let ticket=0;
 async function useCar(id){const t=++ticket;carType=id;
-  if(isG()&&own?.carId!==id){try{const e=memory.get(id)||await idb('readonly',o=>o.get(id));if(!e)throw Error('sumiu');if(t===ticket)say('Abrindo o carro…');const g=await parseCar(id,e.buf);if(t!==ticket)return;clearCar();disposeOwn();own=g;shine();say('')}
+  if(isG()&&own?.carId!==id){try{const e=memory.get(id)||await idb('readonly',o=>o.get(id)).catch(()=>null)||await netCar(id);if(!e)throw Error('sumiu');if(t===ticket)say('Abrindo o carro…');const g=await parseCar(id,e.buf);if(t!==ticket)return;clearCar();disposeOwn();own=g;shine();say('')}
     catch(x){console.warn(x);if(t!==ticket)return;carType='gt';say('Não consegui abrir esse carro.',5000)}}
   store.set('type',carType);pick()}
 async function addCars(files){
@@ -673,7 +674,10 @@ async function addCars(files){
     else throw Error('Use o arquivo garagem.gps3d ou um modelo .glb.')}
   let kept=true;for(const c of list){try{await idb('readwrite',o=>o.put(c,c.id))}catch{memory.set(c.id,c);kept=false}garage=garage.filter(q=>q.id!==c.id);garage.push({id:c.id,name:c.name,credit:c.credit})}
   navigator.storage?.persist?.().catch(()=>{});return{first:list[0]?.id,n:list.length,kept}}
+/* carros publicados junto com o app */
+async function netCar(id){const g=garage.find(q=>q.id===id);if(!g?.arq)return null;say('Baixando o carro…');const r=await fetch('carros/'+g.arq);if(!r.ok)throw Error('carro '+r.status);const c={id,name:g.name,credit:g.credit,buf:await r.arrayBuffer()};memory.set(id,c);return c}
 async function openGarage(){try{const k=(await idb('readonly',o=>o.getAllKeys())).filter(q=>String(q).startsWith('g:'));for(const id of k){const e=await idb('readonly',o=>o.get(id));garage.push({id,name:e.name,credit:e.credit})}}catch(x){console.warn(x)}
+  try{const r=await fetch('carros/lista.json');if(r.ok)for(const c of await r.json())if(!garage.some(q=>q.id===c.id))garage.push(c)}catch(x){console.warn(x)}
   const O=['g:tiida','g:r34','g:r35','g:p1'],i=q=>{const n=O.indexOf(q.id);return n<0?9:n};garage.sort((a,b)=>i(a)-i(b));
   if(isG()&&!garage.some(q=>q.id===carType))carType='gt';drawTypes();await useCar(carType)}
 
@@ -736,7 +740,7 @@ let sure=0;$('bDel').onclick=async()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('
 $('cols').innerHTML='<button data-c="orig" aria-label="Cor original">Orig.</button>'+COLORS.map(([n,c])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
 function pick(){const g=isG(),c=g?store.get('col:'+carType,'orig'):carColor;for(const b of $('types').children){const on=b.dataset.t===carType;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})}
   for(const b of $('cols').children){b.classList.toggle('on',b.dataset.c===c);b.hidden=b.dataset.c==='orig'&&!g}
-  const u=g&&own?own.userData:null;$('cols').hidden=!!u&&!u.paint.length;$('bTurn').hidden=!u||u.ready;$('bDel').hidden=!g;
+  const u=g&&own?own.userData:null;$('cols').hidden=!!u&&!u.paint.length;$('bTurn').hidden=!u||u.ready;$('bDel').hidden=!g||!!garage.find(q=>q.id===carType)?.arq;
   const m=garage.find(q=>q.id===carType);$('cred').textContent=m?.credit||'';$('cb').hidden=!m?.credit;buildCar()}
 $('types').onclick=e=>{const t=e.target.dataset.t;if(t)useCar(t)};
 $('cols').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(isG())store.set('col:'+carType,c);else{carColor=c;store.set('color',c)}pick()};
