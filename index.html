@@ -101,7 +101,15 @@ button:focus-visible{outline:3px solid #ffd23f}
 #pad div{display:flex;gap:12px}
 #pad button{pointer-events:auto;width:68px;height:68px;border-radius:50%;background:rgba(12,16,22,.6);font-size:14px;font-weight:700;touch-action:none}
 #pad button.on{background:#ffd23f;color:#11161d}
-#home{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(20px + var(--t)) 20px calc(22px + var(--b));background:linear-gradient(#11161d00 38%,#11161df0 60%)}
+#home{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;justify-content:center;padding:calc(20px + var(--t)) 0 calc(34px + var(--b));background:#0d121b;z-index:3}#home~#attr{z-index:3}
+#goFind{display:flex;align-items:center;gap:12px;width:calc(100% - 40px);margin:0 20px 30px;height:58px;padding:0 18px;border-radius:29px;background:#1a212d;border:1px solid #333d4b;color:#a9b1bf;font-size:19px}#goFind svg{width:24px;height:24px;fill:none;stroke:#7f8898;stroke-width:2;stroke-linecap:round}
+#types{display:flex;align-items:center;gap:14px;overflow-x:auto;touch-action:pan-x;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 26%;height:190px}#types::-webkit-scrollbar{display:none}
+#types button{flex:none;width:100%;aspect-ratio:1.25;scroll-snap-align:center;border-radius:20px;border:1px solid #333d4b;background:linear-gradient(#232c39,#1b2331);padding:0;overflow:hidden;transform:scale(.84);transition:transform .22s,border-color .22s;font-size:17px;font-weight:600}#types button.on{transform:none;border-color:#5b6778;box-shadow:0 10px 26px #0007}#types img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#cName{text-align:center;margin:8px 0 24px!important;font-size:15px!important;color:#a9b1bf!important;min-height:20px}
+#tl{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px}#tl button{height:112px;border-radius:18px;background:#171e29;border:1px solid #2b3441;text-align:left;padding:18px;display:flex;flex-direction:column;justify-content:space-between}#tl svg{width:32px;height:32px;fill:none;stroke:#ffd257;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#tl b{font-size:19px;font-weight:600}
+#aj h3,#fv h3{font-size:15px;color:#fffc;margin:22px 0 8px;font-weight:600}#aj a.go{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff}#aj #cols button{min-width:0}
+#fvL>div{display:flex;align-items:center;border-bottom:1px solid #ffffff24}#fvL>div>button:first-child{flex:1;min-width:0;text-align:left;background:none;padding:12px 4px;min-height:60px}#fvL b{display:block;font-size:18px}#fvL span{font-size:14px;color:#fffc}#fvL>div>button+button{background:none;color:#ffd23f;min-height:48px;padding:0 6px;font-size:14px}#fvL{margin-bottom:18px}
+@media(orientation:landscape){#home{justify-content:flex-start}#home>div{max-width:none!important;display:grid;grid-template-columns:1fr 1fr;align-items:center}#goFind{grid-column:1/3}#types{height:172px}#cName{grid-column:1;margin-bottom:0!important}#tl{grid-column:2;grid-row:2/4}#tl button{height:88px;padding:14px}}
 #home>div{width:100%;max-width:440px;margin:0 auto}
 h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
 .row{display:flex;gap:8px;margin:0 0 14px}
@@ -110,8 +118,6 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
 #cols button{flex:1;max-width:44px;min-height:0;aspect-ratio:1;padding:0;border-radius:50%;border:3px solid #ffffff40}
 #cols button.on{border-color:#ffd23f}
 #cols{gap:5px}#cols [data-c=orig]{font-size:11px}
-#types{overflow-x:auto;touch-action:pan-x;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
-#types button{flex:none;padding:0 16px}
 #own{display:flex;gap:18px;margin:-2px 0 12px}#own button{background:none;min-height:44px;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .go{width:100%;min-height:56px;border-radius:16px;font-weight:700;font-size:18px;margin-bottom:10px;background:#ffd23f;color:#11161d}
 .go.b{background:#ffffff26;color:#fff}
@@ -158,7 +164,7 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
     <div id="pF" hidden><p id="pFT" role="status"></p><button id="pFS" hidden></button><button id="pFA" hidden>Ativar mapa real</button></div>
     <div class="lnk"><a id="pSV" target="_blank" rel="noopener">Street View</a><a id="pWZ" target="_blank" rel="noopener">Ir com o Waze</a><a id="pGM" target="_blank" rel="noopener">Google Maps</a></div>
     <label><input type="checkbox" id="pToll"> Evitar pedágios</label>
-    <div class="lnk"><button id="pCasa">Salvar como Casa</button><button id="pTrab">Salvar como Trabalho</button></div>
+    <div class="lnk"><button id="pCasa">Salvar como Casa</button><button id="pTrab">Salvar como Trabalho</button><button id="pFav">Salvar nos favoritos</button></div>
   </div>
 </div>
 <div id="wz" hidden><iframe id="wzF" title="Mapa ao vivo do Waze" allow="geolocation" referrerpolicy="no-referrer-when-downgrade"></iframe><div><button id="wzX">Voltar</button><a id="wzL" target="_blank" rel="noopener">Abrir o Waze</a></div></div>
@@ -186,17 +192,21 @@ h1{font-size:40px;line-height:1.05;margin:0 0 16px;font-weight:800}
 <div id="gAttr" hidden><b>Google Maps</b><span id="gTxt"></span><i>Cesium ion</i></div>
 <div id="msg" class="p" role="status" hidden></div>
 <div id="home"><div>
-  <h1>Meu GPS 3D</h1>
-  <div class="row" id="types"></div>
-  <div class="row" id="cols"></div>
-  <div id="own"><button id="bOwn">Importar carros</button><button id="bTurn" hidden>Girar</button><button id="bDel" hidden>Remover</button><input type="file" id="glb" multiple hidden></div>
-  <button class="go" id="goFind">Para onde vamos?</button>
-  <a class="go b" href="itu/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Rua Marquês de Itu em 3D real</a>
-  <div class="two"><button class="go b" id="goGps">Dirigir sem destino</button><button class="go b" id="goX2">Explorar cidade real</button></div>
-  <div class="two"><button class="go b" id="goSim">Testar com controles</button><button class="go b" id="goReal">Cidade real (Google 3D)</button></div>
+  <button id="goFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.200 16.200L21 21"/></svg><span>Para onde vamos?</span></button>
+  <div id="types" role="listbox" aria-label="Escolha o carro"></div><p id="cName"></p>
+  <div id="tl"><button id="tCasa"><svg viewBox="0 0 24 24"><path d="M3.500 10.500L12 3.500l8.500 7V19a1.500 1.500 0 01-1.500 1.500H5A1.500 1.500 0 013.500 19zM9.500 20.500V13h5v7.500"/></svg><b>Casa</b></button><button id="tTrab"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1.800"/><path d="M8.500 7V5.200A1.200 1.200 0 019.700 4h4.600a1.200 1.200 0 011.200 1.200V7M3 11.500l9 2.500 9-2.500"/></svg><b>Trabalho</b></button><button id="tFav"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.900 6.300.8-4.600 4.400 1.200 6.400L12 17.400 6.400 20.500l1.200-6.400L3 9.700l6.300-.8z"/></svg><b>Favoritos</b></button><button id="tAj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M10.300 2.800h3.400l.5 2.500 1.700.8 2.200-1.300 2.300 2.300-1.300 2.200.8 1.700 2.500.5v3.400l-2.500.5-.8 1.700 1.300 2.200-2.300 2.300-2.200-1.300-1.700.8-.5 2.500h-3.400l-.5-2.500-1.700-.8-2.200 1.300-2.300-2.300 1.300-2.200-.8-1.700-2.500-.5V11.500l2.500-.5.8-1.700-1.300-2.200 2.300-2.300 2.200 1.300 1.700-.8z" transform="translate(0 -1.200) scale(1)"/></svg><b>Ajustes</b></button></div>
+</div></div>
+<div id="aj" class="sheet" hidden><div>
+  <button class="lk" id="ajX">Voltar</button><h2>Ajustes</h2>
+  <h3>Ruas em 3D real</h3><div id="ruas"><a class="go b" href="itu/">Rua Marquês de Itu</a></div>
+  <h3 id="colT">Cor do carro</h3><div class="row" id="cols"></div>
+  <h3>Dirigir</h3><button class="go b" id="goGps">Dirigir sem destino</button><button class="go b" id="goSim">Testar com controles</button>
+  <h3>Outros mapas</h3><button class="go b" id="goX2">Explorar cidade real</button><button class="go b" id="goReal">Cidade real (Google 3D)</button>
+  <h3>Carros</h3><div id="own"><button id="bOwn">Importar carros e lugares</button><button id="bTurn" hidden>Girar</button><button id="bDel" hidden>Remover</button><input type="file" id="glb" multiple hidden></div>
   <p>Ajuste tudo antes de sair e deixe o celular no suporte. As casas genéricas preenchem quadras sem prédios no mapa.</p>
   <details id="cb" hidden><summary>Créditos do modelo</summary><p id="cred"></p></details>
 </div></div>
+<div id="fv" class="sheet" hidden><div><button class="lk" id="fvX">Voltar</button><h2>Favoritos</h2><div id="fvL"></div><button class="go b" id="fvA">Adicionar um lugar</button></div></div>
 <div id="attr"><a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a><a id="fxBy" href="https://www.mapillary.com" target="_blank" rel="noopener"></a></div>
 
 <script type="module">
@@ -558,7 +568,7 @@ const gloss=new T.MeshPhysicalMaterial({color:0x08090b,roughness:.2,metalness:.2
 const darkM=new T.MeshStandardMaterial({color:0x111214,roughness:.75,side:T.DoubleSide}),rubber=new T.MeshStandardMaterial({color:0x0c0c0d,roughness:.9}),rimM=new T.MeshStandardMaterial({color:0x8d9298,metalness:.85,roughness:.28}),rimD=new T.MeshStandardMaterial({color:0x1b1c1f,metalness:.7,roughness:.35}),steel=new T.MeshStandardMaterial({color:0x9a9da1,metalness:.9,roughness:.35}),caliper=new T.MeshStandardMaterial({color:0xc01818,roughness:.5}),plateM=new T.MeshStandardMaterial({color:0xeeeeee});
 const headL=new T.SpotLight(0xfff3dc,0,75,.5,.7,1.4);headL.position.set(0,.8,-2);headL.target.position.set(0,-.6,-20);
 const blob=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-PI/2),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.6,depthWrite:false,alphaMap:tex(64,64,g=>{const a=g.createRadialGradient(32,32,4,32,32,32);a.addColorStop(0,'#fff');a.addColorStop(1,'#000');g.fillStyle=a;g.fillRect(0,0,64,64)},false)}));
-let carType=store.get('type','gt'),carColor=store.get('color',COLORS[0][1]),own=null,garage=[];const isG=()=>carType.startsWith('g:');if(!TYPES[carType]&&!isG())carType='gt';
+let carType=store.get('type','g:r35'),carColor=store.get('color',COLORS[0][1]),own=null,garage=[];const isG=()=>carType.startsWith('g:');if(!isG())carType='g:r35';
 // curva suave que passa pelos pontos sem ondular
 function curve(P){const n=P.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
   for(let i=0;i<n;i++)m.push(i===0?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
@@ -665,21 +675,20 @@ function shine(){if(!envRT)return;const k=timeName==='noite'?3.4:timeName==='tar
 let ticket=0;
 async function useCar(id){const t=++ticket;carType=id;
   if(isG()&&own?.carId!==id){try{const e=memory.get(id)||await idb('readonly',o=>o.get(id)).catch(()=>null)||await netCar(id);if(!e)throw Error('sumiu');if(t===ticket)say('Abrindo o carro…');const g=await parseCar(id,e.buf);if(t!==ticket)return;clearCar();disposeOwn();own=g;shine();say('')}
-    catch(x){console.warn(x);if(t!==ticket)return;carType='gt';say('Não consegui abrir esse carro.',5000)}}
+    catch(x){console.warn(x);if(t!==ticket)return;own=null;carType='gt';say('Não consegui abrir esse carro.',5000);buildCar();return}}
   store.set('type',carType);pick()}
 async function addCars(files){
   const list=[];for(const f of files){if(f.size>120e6)throw Error('Arquivo muito pesado para o celular.');const b=await f.arrayBuffer(),h=new TextDecoder().decode(b.slice(0,6));
-    if(h==='GPS3D1'){const n=new DataView(b).getUint32(6,true),j=JSON.parse(new TextDecoder().decode(b.slice(10,10+n)));let p=10+n;for(const c of j){list.push({id:'g:'+c.key,name:c.name,credit:c.credit,buf:b.slice(p,p+c.len)});p+=c.len}}
+    if(h==='GPS3D1'){const n=new DataView(b).getUint32(6,true),j=JSON.parse(new TextDecoder().decode(b.slice(10,10+n)));let p=10+n;for(const c of j){if(c.lugares){guardaLugares(c.lugares);continue}list.push({id:'g:'+c.key,name:c.name,credit:c.credit,foto:c.foto,buf:b.slice(p,p+c.len)});p+=c.len}}
     else if(h.startsWith('glTF')){const name=f.name.replace(/\.[^.]*$/,'').replace(/[_-]+/g,' ').slice(0,18);list.push({id:'g:'+name,name,credit:'',buf:b})}
     else throw Error('Use o arquivo garagem.gps3d ou um modelo .glb.')}
-  let kept=true;for(const c of list){try{await idb('readwrite',o=>o.put(c,c.id))}catch{memory.set(c.id,c);kept=false}garage=garage.filter(q=>q.id!==c.id);garage.push({id:c.id,name:c.name,credit:c.credit})}
+  let kept=true;for(const c of list){try{await idb('readwrite',o=>o.put(c,c.id))}catch{memory.set(c.id,c);kept=false}garage=garage.filter(q=>q.id!==c.id);garage.push({id:c.id,name:c.name,credit:c.credit,foto:c.foto})}
   navigator.storage?.persist?.().catch(()=>{});return{first:list[0]?.id,n:list.length,kept}}
 /* carros publicados junto com o app */
 async function netCar(id){const g=garage.find(q=>q.id===id);if(!g?.arq)return null;say('Baixando o carro…');const r=await fetch('carros/'+g.arq);if(!r.ok)throw Error('carro '+r.status);const c={id,name:g.name,credit:g.credit,buf:await r.arrayBuffer()};memory.set(id,c);return c}
-async function openGarage(){try{const k=(await idb('readonly',o=>o.getAllKeys())).filter(q=>String(q).startsWith('g:'));for(const id of k){const e=await idb('readonly',o=>o.get(id));garage.push({id,name:e.name,credit:e.credit})}}catch(x){console.warn(x)}
-  try{const r=await fetch('carros/lista.json');if(r.ok)for(const c of await r.json())if(!garage.some(q=>q.id===c.id))garage.push(c)}catch(x){console.warn(x)}
-  const O=['g:tiida','g:r34','g:r35','g:p1'],i=q=>{const n=O.indexOf(q.id);return n<0?9:n};garage.sort((a,b)=>i(a)-i(b));
-  if(isG()&&!garage.some(q=>q.id===carType))carType='gt';drawTypes();await useCar(carType)}
+async function openGarage(){let net=[];try{const r=await fetch('carros/lista.json',{cache:'no-cache'});if(r.ok)net=(await r.json()).map(c=>({...c,foto:'carros/'+c.foto}))}catch(x){console.warn(x)}
+  garage=net.slice();try{const k=(await idb('readonly',o=>o.getAllKeys())).filter(q=>String(q).startsWith('g:'));for(const id of k){if(net.some(c=>c.id===id)){idb('readwrite',o=>o.delete(id)).catch(()=>{});continue}const e=await idb('readonly',o=>o.get(id));garage.push({id,name:e.name,credit:e.credit,foto:e.foto})}}catch(x){console.warn(x)}
+  if(!garage.some(q=>q.id===carType))carType=garage.find(q=>q.id==='g:r35')?.id||garage[0]?.id||'gt';drawTypes();await useCar(carType)}
 
 /* ---------- Chuva ---------- */
 const rainObj=(()=>{const n=1400,p=new Float32Array(n*6),r=rng(5);for(let i=0;i<n;i++){const x=r()*40-20,y=r()*18,z=r()*40-20;p.set([x,y,z,x+.03,y+.55,z],i*6)}
@@ -722,27 +731,30 @@ const KM={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'lef
 onkeydown=e=>{if(KM[e.code]&&(st.mode==='sim'||st.mode==='real')){key[KM[e.code]]=true;e.preventDefault()}};onkeyup=e=>{if(KM[e.code])key[KM[e.code]]=false};
 const names=Object.keys(TIMES);$('bTime').onclick=()=>{setTime(names[(names.indexOf(timeName)+1)%3])};
 $('bRain').onclick=()=>{rain=!rain;setTime(timeName)};
-const CAMS=[{d:7.6,y:2.9,l:9,f:62},{d:14,y:6.5,l:16,f:58},{d:48,y:62,l:26,f:50},{d:-.55,y:1.32,l:30,f:72},{d:13.5,y:7.6,l:24,f:56}];let camI=+store.get('cam',0)%5||0;
+const CAMS=[{d:11.5,y:4.1,l:13,f:60},{d:14,y:6.5,l:16,f:58},{d:48,y:62,l:26,f:50},{d:-.55,y:1.32,l:30,f:72},{d:13.5,y:7.6,l:24,f:56}];let camI=+store.get('cam',0)%5||0;
 $('bCam').onclick=()=>{camI=(camI+1)%(real?3:5);if(!nav&&!real)store.set('cam',camI);snapCam=true};
 let orb=0,orbT=0,drag=null;canvas.onpointerdown=e=>{drag=e.clientX};onpointermove=e=>{if(drag!=null){orb-=(e.clientX-drag)*.008;drag=e.clientX;orbT=performance.now()}};onpointerup=onpointercancel=()=>drag=null;
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function drawTypes(){$('types').innerHTML=garage.map(g=>`<button data-t="${esc(g.id)}">${esc(g.name)}</button>`).join('')+Object.entries(TYPES).map(([k,v])=>`<button data-t="${k}">${v.n}</button>`).join('')}
+function drawTypes(){$('types').innerHTML=garage.map(g=>`<button role="option" data-t="${esc(g.id)}" aria-label="${esc(g.name)}">${g.foto?`<img src="${esc(g.foto)}" alt="" draggable="false">`:esc(g.name)}</button>`).join('')}
+let snapT,mudo=0;const centro=(suave)=>{const b=$('types').querySelector('.on');if(!b)return;mudo=performance.now()+(suave?700:250);$('types').scrollTo({left:b.offsetLeft-$('types').offsetLeft+b.offsetWidth/2-$('types').clientWidth/2,behavior:suave?'smooth':'auto'})};
+const meio=()=>{const t=$('types'),c=t.getBoundingClientRect(),x=c.left+c.width/2;let m=null,d=1e9;for(const b of t.children){const q=b.getBoundingClientRect(),e=Math.abs(q.left+q.width/2-x);if(e<d){d=e;m=b}}return m};
+$('types').addEventListener('scroll',()=>{if(performance.now()<mudo)return;const m=meio();if(!m)return;for(const b of $('types').children)b.classList.toggle('on',b===m);$('cName').textContent=garage.find(g=>g.id===m.dataset.t)?.name||'';clearTimeout(snapT);snapT=setTimeout(()=>{if(m.dataset.t!==carType)useCar(m.dataset.t)},260)},{passive:true});addEventListener('resize',()=>setTimeout(centro,60));
 drawTypes();
 $('bOwn').onclick=()=>$('glb').click();
 $('glb').onchange=async e=>{const f=[...e.target.files];e.target.value='';if(!f.length)return;say('Guardando os carros…');
-  try{const q=await addCars(f);drawTypes();if(own?.carId===q.first){clearCar();disposeOwn()}await useCar(q.first);say(q.kept?(q.n>1?q.n+' carros na garagem.':'Carro na garagem.'):'Os carros funcionam agora, mas o iPhone não deixou salvar.',5000)}
+  try{const q=await addCars(f);drawTypes();if(own?.carId===q.first){clearCar();disposeOwn()}if(q.first)await useCar(q.first);say(q.kept?(q.n>1?q.n+' carros na garagem.':q.n?'Carro na garagem.':'Lugares salvos.'):'Os carros funcionam agora, mas o iPhone não deixou salvar.',5000)}
   catch(x){console.warn(x);pick();say(x.message||'Não consegui abrir esse arquivo.',7000)}};
 $('bTurn').onclick=()=>{store.set('turn:'+carType,((+store.get('turn:'+carType,0)||0)+1)%4);buildCar()};
 let sure=0;$('bDel').onclick=async()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('bDel').textContent='Remover'},3000);$('bDel').textContent='Toque de novo para remover';return}
-  clearTimeout(sure);sure=0;$('bDel').textContent='Remover';const id=carType;try{await idb('readwrite',o=>o.delete(id))}catch{}memory.delete(id);garage=garage.filter(g=>g.id!==id);clearCar();disposeOwn();drawTypes();useCar(garage[0]?.id||'gt')};
+  clearTimeout(sure);sure=0;$('bDel').textContent='Remover';const id=carType;try{await idb('readwrite',o=>o.delete(id))}catch{}memory.delete(id);garage=garage.filter(g=>g.id!==id);clearCar();disposeOwn();drawTypes();useCar(garage.find(g=>g.id==='g:r35')?.id||garage[0]?.id||'gt')};
 $('cols').innerHTML='<button data-c="orig" aria-label="Cor original">Orig.</button>'+COLORS.map(([n,c])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}"></button>`).join('');
-function pick(){const g=isG(),c=g?store.get('col:'+carType,'orig'):carColor;for(const b of $('types').children){const on=b.dataset.t===carType;b.classList.toggle('on',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})}
+function pick(){const g=isG(),c=g?store.get('col:'+carType,'orig'):carColor;for(const b of $('types').children)b.classList.toggle('on',b.dataset.t===carType);$('cName').textContent=garage.find(q=>q.id===carType)?.name||'';if(performance.now()>mudo&&meio()?.dataset.t!==carType)centro()
   for(const b of $('cols').children){b.classList.toggle('on',b.dataset.c===c);b.hidden=b.dataset.c==='orig'&&!g}
-  const u=g&&own?own.userData:null;$('cols').hidden=!!u&&!u.paint.length;$('bTurn').hidden=!u||u.ready;$('bDel').hidden=!g||!!garage.find(q=>q.id===carType)?.arq;
+  const u=g&&own?own.userData:null;$('cols').hidden=$('colT').hidden=!!u&&!u.paint.length;$('bTurn').hidden=!u||u.ready;$('bDel').hidden=!g||!!garage.find(q=>q.id===carType)?.arq;
   const m=garage.find(q=>q.id===carType);$('cred').textContent=m?.credit||'';$('cb').hidden=!m?.credit;buildCar()}
-$('types').onclick=e=>{const t=e.target.dataset.t;if(t)useCar(t)};
+$('types').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t&&t!==carType){useCar(t).then(()=>{});for(const b of $('types').children)b.classList.toggle('on',b.dataset.t===t);centro(true)}};
 $('cols').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(isG())store.set('col:'+carType,c);else{carColor=c;store.set('color',c)}pick()};
 
 /* ---------- Minimapa ---------- */
@@ -892,6 +904,15 @@ async function openPlan(p){const me=plan={p};$('q').blur();$('list').hidden=true
 $('pToll').onchange=()=>{store.set('toll',$('pToll').checked?'1':'');if(plan)openPlan(plan.p)};
 function remember(p){store.set('recentes',JSON.stringify([p,...J('recentes',[]).filter(q=>q.lat!==p.lat||q.lon!==p.lon)].slice(0,6)))}
 for(const [b,k,n] of[['pCasa','casa','Casa'],['pTrab','trabalho','Trabalho']])$(b).onclick=()=>{if(plan){store.set(k,JSON.stringify(plan.p));$(b).textContent='Salvo em '+n;setTimeout(()=>$(b).textContent='Salvar como '+n,2000)}};
+function guardaLugares(L){const f=J('favs',[]);for(const p of L){p.sub=p.q;if(p.k){if(!J(p.k))store.set(p.k,JSON.stringify(p))}else if(!f.some(q=>q.name===p.name))f.push(p)}store.set('favs',JSON.stringify(f))}
+const abreBusca=()=>{$('aj').hidden=$('fv').hidden=true;openFind()};
+async function vaiPara(p,salva){abreBusca();if(p.lat==null){$('q').value=p.q;$('res').innerHTML='<p>Localizando '+esc(p.name)+'…</p>';clearTimeout(qT);const me=++asked;try{const j=await getJ('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(p.q)),f=j.features[0];if(me!==asked)return;if(!f)throw 0;[p.lon,p.lat]=f.geometry.coordinates;salva(p)}catch{if(me===asked)search(p.q);return}}openPlan(p)}
+for(const [b,k,n] of[['tCasa','casa','Casa'],['tTrab','trabalho','Trabalho']])$(b).onclick=()=>{const p=J(k);if(p)vaiPara(p,q=>store.set(k,JSON.stringify(q)));else{abreBusca();$('res').innerHTML='<p>Busque o endereço, abra o resultado e toque em Salvar como '+n+'.</p>'}};
+function drawFav(){const f=J('favs',[]);$('fvL').innerHTML=f.map((p,i)=>`<div><button data-f="${i}"><b>${esc(p.name)}</b><span>${esc(p.sub||p.q||'')}</span></button><button data-x="${i}" aria-label="Remover ${esc(p.name)}">Remover</button></div>`).join('')||'<p>Nenhum favorito ainda. Busque um lugar e toque em Salvar nos favoritos.</p>'}
+$('tFav').onclick=()=>{drawFav();$('fv').hidden=false};$('fvX').onclick=()=>$('fv').hidden=true;$('fvA').onclick=abreBusca;$('tAj').onclick=()=>$('aj').hidden=false;$('ajX').onclick=()=>$('aj').hidden=true;
+$('fvL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=J('favs',[]);if(b.dataset.x!=null){f.splice(+b.dataset.x,1);store.set('favs',JSON.stringify(f));drawFav()}else{const p=f[+b.dataset.f];vaiPara(p,()=>store.set('favs',JSON.stringify(f)))}};
+$('pFav').onclick=()=>{if(!plan)return;const f=J('favs',[]).filter(q=>q.name!==plan.p.name);f.push(plan.p);store.set('favs',JSON.stringify(f));$('pFav').textContent='Salvo';setTimeout(()=>$('pFav').textContent='Salvar nos favoritos',2000)};
+for(const b of['goGps','goSim','goX2','goReal'])$(b).addEventListener('click',()=>$('aj').hidden=true);
 $('pBack').onclick=()=>{plan=null;$('plan').hidden=true;$('list').hidden=false;listSaved()};
 $('pGo').onclick=()=>{const {p,r}=plan;remember(p);closeFind();speak('Rota iniciada.');if(nav)endNav();if(st.mode==='gps')beginNav(r,p,false);else{wantNav=[r,p];$('goGps').click()}};
 $('pSim').onclick=()=>{const {p,r,a}=plan;remember(p);closeFind();speak('Simulação iniciada.');if(nav)endNav();if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null}wake();startAt(a[0],a[1],'sim');beginNav(r,p,true);show(true)};
@@ -1300,7 +1321,7 @@ function frame(now){
   if(pin.visible)pin.rotation.y=now*.001;if(on&&!R3&&tick%6===0){mini();$('kmh').textContent=Math.round(Math.abs(st.v)*3.6);
     if(tick%18===0&&st.placed){const n=near(st.x,st.z,'names',30,st.h);$('street').textContent=n?n.s.nm:'Via sem nome'}
     if(netBad)say('Sem internet para carregar o mapa. Tentando de novo…',2500)}
-  phShow?renderPhoto():comp.render(dt);
+  if($('home').hidden)phShow?renderPhoto():comp.render(dt);
   // se o aparelho não acompanhar, reduz a resolução
   if(on&&st.placed&&(R3?R3.tiles.loadProgress>.95:!pending)){tAcc+=raw;if(++frames===90){const fps=90/tAcc;if(fps<38&&ratio>1){ratio=Math.max(1,ratio-.25);resize()}else if(!R3&&fps<26&&bloom.enabled&&++slow>1){bloom.enabled=false;sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}frames=tAcc=0}}
 }
