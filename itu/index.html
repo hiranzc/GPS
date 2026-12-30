@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Rua Marquês de Itu 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#11161d">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#11161d;overflow:hidden;font:16px -apple-system,system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none}canvas{display:block;position:fixed;inset:0}
+button,.vo{font:600 15px -apple-system,system-ui,sans-serif;color:#fff;background:#11161dd9;border:0;border-radius:14px;min-height:44px;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.on{background:#ffd23f;color:#11161d}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 10px) 0 calc(env(safe-area-inset-left) + 10px);display:flex;gap:8px;flex-wrap:wrap}
+#vel{position:fixed;left:calc(env(safe-area-inset-left) + 12px);bottom:calc(env(safe-area-inset-bottom) + 76px);background:#11161dd9;border-radius:18px;padding:8px 14px;text-align:center;font-size:13px}#vel span{display:block;font-size:11px}#vel b{display:block;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
+#pad{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 160px);display:flex;justify-content:space-between;padding:0 12px}#pad div{display:flex;gap:8px}#pad button{min-width:70px;height:64px}
+@media(orientation:landscape){#vel{bottom:calc(env(safe-area-inset-bottom) + 34px)}#pad{bottom:calc(env(safe-area-inset-bottom) + 40px);padding-left:calc(env(safe-area-inset-left) + 110px);padding-right:calc(env(safe-area-inset-right) + 12px)}}
+#cr{position:fixed;left:0;right:0;bottom:0;padding:5px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 5px) calc(env(safe-area-inset-left) + 10px);background:#11161db3;font-size:11px;line-height:1.3;color:#e2e8ef}#cr a{color:#e2e8ef}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:30px;background:#11161d}#load h1{margin:0;font-size:24px}progress{width:min(280px,70vw);height:8px;accent-color:#ffd23f;justify-self:center}
+</style></head><body data-partes="7" data-fim="1263237">
+<div id="hud" hidden><div id="top"><a class="vo" href="../">Voltar</a><button id="bAuto"></button><button id="bIni">Recomeçar</button><button id="bCarro">Carro</button></div>
+<div id="vel"><b id="v">0</b>km/h <span id="f"></span></div>
+<div id="pad" hidden><div><button data-k="left">Esq.</button><button data-k="right">Dir.</button></div><div><button data-k="brake">Freio</button><button data-k="gas">Acelera</button></div></div>
+<div id="cr">Rua Marquês de Itu reconstruída por IA com fotos do <a href="https://www.mapillary.com/app/user/kaart_2" target="_blank" rel="noopener">Mapillary (@kaart_2)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Partes completadas por computador. <span id="cc"></span></div></div>
+<div id="load"><h1>Rua Marquês de Itu</h1><progress id="lb" value="0" max="1"></progress><div id="lt" role="status">Baixando a rua…</div></div>
+<noscript>Ative o JavaScript para abrir a rua.</noscript><script type="module" src="app.js"></script></body></html>
