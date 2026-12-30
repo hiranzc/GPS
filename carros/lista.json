@@ -1,0 +1,20 @@
+[
+ {
+  "id": "g:tiida",
+  "name": "Tiida",
+  "credit": "Modelo \"2011 Nissan Versa SL Hatchback / Tiida Emotion\", de Ddiaz Design (Sketchfab), CC BY-NC-SA 4.0, otimizado.",
+  "arq": "tiida.glb"
+ },
+ {
+  "id": "g:r35",
+  "name": "GT-R R35",
+  "credit": "Modelo \"2017 Nissan Aimgain GT R35 GT-R Type 2\", de Outlaw Games (Sketchfab), CC BY-NC 4.0, otimizado.",
+  "arq": "r35.glb"
+ },
+ {
+  "id": "g:p1",
+  "name": "McLaren P1",
+  "credit": "Modelo \"Mclaren P1\", de vecarz (Sketchfab), CC BY 4.0, otimizado.",
+  "arq": "p1.glb"
+ }
+]
