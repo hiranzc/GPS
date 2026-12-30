@@ -3,18 +3,49 @@
   "id": "g:tiida",
   "name": "Tiida",
   "credit": "Modelo \"2011 Nissan Versa SL Hatchback / Tiida Emotion\", de Ddiaz Design (Sketchfab), CC BY-NC-SA 4.0, otimizado.",
-  "arq": "tiida.glb"
+  "arq": "tiida.glb?v=2",
+  "foto": "tiida.webp"
+ },
+ {
+  "id": "g:r34",
+  "name": "Skyline R34",
+  "credit": "Modelo \"2002 Nissan Skyline R34 GT-R\", de Ddiaz Design (Sketchfab), CC BY 4.0, otimizado.",
+  "arq": "r34.glb?v=2",
+  "foto": "r34.webp"
  },
  {
   "id": "g:r35",
   "name": "GT-R R35",
   "credit": "Modelo \"2017 Nissan Aimgain GT R35 GT-R Type 2\", de Outlaw Games (Sketchfab), CC BY-NC 4.0, otimizado.",
-  "arq": "r35.glb"
+  "arq": "r35.glb?v=2",
+  "foto": "r35.webp"
  },
  {
   "id": "g:p1",
   "name": "McLaren P1",
   "credit": "Modelo \"Mclaren P1\", de vecarz (Sketchfab), CC BY 4.0, otimizado.",
-  "arq": "p1.glb"
+  "arq": "p1.glb?v=2",
+  "foto": "p1.webp"
+ },
+ {
+  "id": "g:supra",
+  "name": "GR Supra",
+  "credit": "Modelo \"Toyota GR Supra\", de thelightning (Sketchfab), CC BY 4.0, otimizado.",
+  "arq": "supra.glb?v=2",
+  "foto": "supra.webp"
+ },
+ {
+  "id": "g:r8",
+  "name": "Audi R8",
+  "credit": "Modelo \"Audi R8\", de Randomness (Sketchfab), CC BY 4.0, otimizado.",
+  "arq": "r8.glb?v=2",
+  "foto": "r8.webp"
+ },
+ {
+  "id": "g:chiron",
+  "name": "Bugatti Chiron",
+  "credit": "Modelo \"2017 Bugatti Chiron\", de OUTPISTON (Sketchfab), CC BY-NC-SA 4.0, otimizado.",
+  "arq": "chiron.glb?v=2",
+  "foto": "chiron.webp"
  }
 ]
